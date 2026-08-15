@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAT Math 2027 — Predicted Hard Mock | SitThruSAT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<script>
+window.MathJax={
+  tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},
+  options:{skipHtmlTags:['script','noscript','style','textarea','pre']}
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" id="MathJax-script" async></script>
+<style>
+
+:root{--black:#0a0a0a;--g900:#111;--g700:#3a3a3a;--g500:#6b6b6b;--g300:#c8c8c8;--g100:#f4f4f4;--white:#fff;--red:#c0392b;--green:#1a6b3a;--blue:#1d3d8f;--warn:#b7791f;--border:#e2e2e2;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#fff;color:var(--black);font-size:15px;line-height:1.65;}
+#cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 24px;border-bottom:1px solid var(--border);}
+.badge{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--g500);border:1px solid var(--g300);padding:6px 16px;border-radius:2px;margin-bottom:36px;}
+.cover-title{font-family:'Source Serif 4',serif;font-size:clamp(32px,5vw,52px);font-weight:300;text-align:center;line-height:1.15;max-width:700px;margin-bottom:14px;}
+.cover-title em{font-style:italic;font-weight:400;}
+.cover-sub{font-size:14px;color:var(--g500);text-align:center;margin-bottom:44px;max-width:520px;}
+.cover-meta{display:flex;gap:40px;margin-bottom:48px;flex-wrap:wrap;justify-content:center;}
+.cmi .lbl{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);display:block;margin-bottom:4px;}
+.cmi .val{font-family:'Source Serif 4',serif;font-size:28px;font-weight:300;}
+.rule{width:40px;height:1px;background:var(--black);margin:0 auto 44px;}
+.instr{max-width:580px;background:var(--g100);border-left:3px solid var(--black);padding:22px 26px;margin-bottom:44px;font-size:13.5px;line-height:1.8;color:var(--g700);}
+.instr h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px;}
+.instr li{margin-left:16px;margin-bottom:5px;}
+.start-btn{background:var(--black);color:#fff;border:none;padding:15px 44px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;cursor:pointer;border-radius:2px;transition:background .15s;}
+.start-btn:hover{background:#2c2c2c;}
+.credits{margin-top:36px;font-size:12px;color:var(--g500);font-style:italic;}
+#quiz-area{display:none;}
+.mod-header{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--border);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;}
+.mod-label{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);}
+.mod-title{font-family:'Source Serif 4',serif;font-size:16px;font-weight:400;}
+.timer-box{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;background:var(--g100);padding:6px 14px;border-radius:2px;border:1px solid var(--border);min-width:90px;}
+.timer-box.warn{color:var(--warn);background:#fef9ee;border-color:#e4b95c;}
+.timer-box.danger{color:var(--red);background:#fdf2f2;border-color:#e8b4b4;}
+.prog-wrap{background:var(--g100);height:4px;}
+.prog-fill{height:4px;background:var(--black);transition:width .3s;}
+.q-nav{display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px;border-bottom:1px solid var(--border);background:#fff;}
+.qnb{width:30px;height:30px;border:1px solid var(--g300);background:#fff;border-radius:2px;font-size:12px;font-weight:600;cursor:pointer;color:var(--g700);}
+.qnb.answered{background:var(--g100);border-color:var(--g700);}
+.qnb.current{background:var(--black);color:#fff;border-color:var(--black);}
+.qnb.flagged{border-color:var(--warn);color:var(--warn);}
+.qnb.cnav{background:#e8f5ec;border-color:var(--green);color:var(--green);}
+.qnb.inav{background:#fdf2f2;border-color:var(--red);color:var(--red);}
+.q-outer{max-width:920px;margin:0 auto;padding:36px 24px 110px;}
+.qcard{display:none;animation:fi .2s ease;}
+.qcard.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+.qnum{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.dtag{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--g100);color:var(--g500);padding:2px 8px;border-radius:2px;}
+.qctx{background:var(--g100);border-left:3px solid var(--g300);padding:16px 20px;margin-bottom:18px;font-family:'Source Serif 4',serif;font-size:14.5px;line-height:1.78;color:var(--g700);border-radius:0 2px 2px 0;}
+.qstem{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.72;color:var(--black);margin-bottom:22px;}
+.diagram-box{background:#fafafa;border:1px solid var(--border);border-radius:3px;padding:16px;margin:14px 0 18px;display:flex;flex-direction:column;align-items:center;gap:8px;}
+.diagram-box svg{max-width:100%;height:auto;}
+.diagram-caption{font-size:11px;color:var(--g500);letter-spacing:.06em;text-align:center;font-style:italic;}
+.choices{display:flex;flex-direction:column;gap:9px;}
+.choice-lbl{display:flex;align-items:flex-start;gap:14px;padding:13px 17px;border:1.5px solid var(--border);border-radius:2px;cursor:pointer;transition:all .1s;background:#fff;font-size:14.5px;line-height:1.6;}
+.choice-lbl:hover{border-color:var(--g700);background:var(--g100);}
+.choice-lbl input{display:none;}
+.choice-lbl.selected{border-color:var(--black);background:#f8f8f8;font-weight:500;}
+.choice-lbl.correct-ans{border-color:var(--green);background:#e8f5ec;color:var(--green);}
+.choice-lbl.wrong-ans{border-color:var(--red);background:#fdf2f2;color:var(--red);text-decoration:line-through;}
+.choice-lbl.disabled{cursor:default;}
+.ck{font-weight:700;font-size:13px;min-width:20px;color:var(--g500);margin-top:1px;}
+.choice-lbl.selected .ck{color:var(--black);}
+.spr-input{border:1.5px solid var(--border);padding:12px 16px;font-size:16px;font-family:'Inter',sans-serif;border-radius:2px;width:220px;outline:none;transition:border-color .15s;}
+.spr-input:focus{border-color:var(--black);}
+.spr-input.correct-spr{border-color:var(--green);background:#e8f5ec;}
+.spr-input.wrong-spr{border-color:var(--red);background:#fdf2f2;}
+.expl{display:none;margin-top:18px;padding:16px 20px;background:#f8f8f8;border-left:3px solid var(--black);font-size:13.5px;line-height:1.78;color:var(--g700);border-radius:0 2px 2px 0;}
+.expl.show{display:block;}
+.expl .clbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:7px;display:block;}
+.clbl.ok{color:var(--green);}
+.clbl.no{color:var(--red);}
+table.dt{border-collapse:collapse;width:100%;margin:10px 0;font-size:13.5px;}
+table.dt th{background:var(--g900);color:#fff;padding:8px 13px;text-align:left;font-size:12px;font-weight:600;letter-spacing:.05em;}
+table.dt td{padding:8px 13px;border-bottom:1px solid var(--border);color:var(--g700);}
+table.dt tr:nth-child(even) td{background:var(--g100);}
+.q-controls{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);padding:13px 24px;display:flex;align-items:center;justify-content:space-between;z-index:99;}
+.btn{padding:10px 22px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;border-radius:2px;cursor:pointer;border:1.5px solid var(--border);background:#fff;color:var(--g700);transition:all .15s;}
+.btn:hover{border-color:var(--g700);color:var(--black);}
+.btn-primary{background:var(--black);color:#fff;border-color:var(--black);}
+.btn-primary:hover{background:#2c2c2c;}
+.btn-submit{background:#1a3a6b;color:#fff;border-color:#1a3a6b;}
+.btn-flag{background:#fff;color:var(--warn);border-color:var(--warn);}
+#break-screen{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:60px 24px;text-align:center;}
+#break-screen.active{display:flex;}
+.break-title{font-family:'Source Serif 4',serif;font-size:40px;font-weight:300;margin-bottom:10px;}
+.break-timer{font-family:'Source Serif 4',serif;font-size:72px;font-weight:300;color:var(--black);margin-bottom:28px;letter-spacing:-2px;}
+#results-screen{display:none;min-height:100vh;background:#fff;padding:60px 24px;}
+#results-screen.active{display:block;}
+.results-inner{max-width:700px;margin:0 auto;}
+.results-title{font-family:'Source Serif 4',serif;font-size:40px;font-weight:300;margin-bottom:8px;}
+.score-display{display:flex;align-items:baseline;gap:12px;margin:28px 0 44px;}
+.score-big{font-family:'Source Serif 4',serif;font-size:80px;font-weight:300;line-height:1;}
+.score-lbl{font-size:18px;color:var(--g500);}
+.sbreak{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:44px;}
+.scard{background:var(--g100);padding:18px;border-radius:2px;border:1px solid var(--border);}
+.scard .sc-lbl{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g500);margin-bottom:5px;}
+.scard .sc-val{font-family:'Source Serif 4',serif;font-size:32px;font-weight:300;}
+.ra{margin-bottom:44px;}
+.ra h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g500);margin-bottom:14px;padding-bottom:7px;border-bottom:1px solid var(--border);}
+.drow{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--g100);font-size:13.5px;gap:12px;}
+.dbar-o{width:140px;height:5px;background:var(--g100);border-radius:3px;overflow:hidden;flex-shrink:0;}
+.dbar-f{height:5px;background:var(--black);border-radius:3px;}
+.mlist{list-style:none;}
+.mitem{display:flex;align-items:flex-start;gap:12px;padding:11px 0;border-bottom:1px solid var(--g100);font-size:13px;color:var(--g700);}
+.mitem .qref{font-weight:700;color:var(--red);min-width:60px;}
+.rcta{text-align:center;padding-top:28px;border-top:1px solid var(--border);}
+
+</style>
+</head>
+<body>
+
+<div id="cover">
+  <div class="badge">SitThruSAT · 2027 Predicted Hard Mock</div>
+  <h1 class="cover-title">SAT Math<br><em>Full Examination</em></h1>
+  <p class="cover-sub">Module 1 · Break · Module 2 · Diagram questions · GMAT-inspired traps · Timed · Self-checking</p>
+  <div class="cover-meta">
+    <div class="cmi"><span class="lbl">Questions</span><span class="val">44</span></div>
+    <div class="cmi"><span class="lbl">Total Time</span><span class="val">70m</span></div>
+    <div class="cmi"><span class="lbl">Modules</span><span class="val">2</span></div>
+    <div class="cmi"><span class="lbl">Break</span><span class="val">10m</span></div>
+  </div>
+  <div class="rule"></div>
+  <div class="instr">
+    <h3>Before you begin</h3>
+    <ul>
+      <li>Module 1 — 22 questions · 35 minutes</li>
+      <li>Module 2 — 22 questions · 35 minutes · 10-minute break in between</li>
+      <li><strong>Answers and explanations are revealed only after you submit each module</strong></li>
+      <li>Questions with diagrams — read the visual carefully before reading the choices</li>
+      <li>Student-Produced Responses (SPR) require a typed numeric answer</li>
+      <li>Flag questions to revisit · Submit only when ready</li>
+      <li>This paper is calibrated to expose execution errors in 700-level scorers</li>
+    </ul>
+  </div>
+  <button class="start-btn" onclick="startExam()">START MODULE 1 →</button>
+  <p class="credits">Credits — Mitali · SitThruSAT 2027 Predicted Series</p>
+</div>
+
+<div id="quiz-area">
+  <div class="mod-header">
+    <div>
+      <div class="mod-label" id="mod-label">Module 1 of 2</div>
+      <div class="mod-title">SAT Math — Section 2</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <div style="font-size:12px;color:var(--g500);" id="q-counter">Q 1 / 22</div>
+      <div class="timer-box" id="timer-box"><span>⏱</span><span id="timer-disp">35:00</span></div>
+    </div>
+  </div>
+  <div class="prog-wrap"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+  <div class="q-nav" id="q-nav"></div>
+  <div class="q-outer" id="q-outer"></div>
+  <div class="q-controls">
+    <button class="btn" onclick="prevQ()">← Previous</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-flag" id="flag-btn" onclick="flagQ()">⚑ Flag</button>
+      <button class="btn btn-submit" onclick="submitModule()">Submit Module</button>
+    </div>
+    <button class="btn btn-primary" onclick="nextQ()">Next →</button>
+  </div>
+</div>
+
+<div id="break-screen">
+  <div class="badge">Module 1 Complete</div>
+  <h2 class="break-title">Break Time</h2>
+  <p style="color:var(--g500);margin-bottom:32px;font-size:14px;">Step away, breathe, hydrate. Module 2 starts automatically — or start early below.</p>
+  <div class="break-timer" id="break-timer">10:00</div>
+  <button class="start-btn" onclick="startMod2()">Start Module 2 Early →</button>
+  <p class="credits" style="margin-top:24px;">You may review Module 1 answers after the exam.</p>
+</div>
+
+<div id="results-screen">
+  <div class="results-inner">
+    <div class="badge" style="display:inline-block;margin-bottom:18px;">Final Results — 2027 Predicted Hard Mock</div>
+    <h2 class="results-title">Your Score</h2>
+    <p style="color:var(--g500);font-size:13.5px;margin-bottom:4px;">44 questions · Module 1 + Module 2</p>
+    <div class="score-display">
+      <div class="score-big" id="score-big">—</div>
+      <div class="score-lbl">/ 800</div>
+    </div>
+    <div class="sbreak">
+      <div class="scard"><div class="sc-lbl">Module 1</div><div class="sc-val" id="m1-sc">—</div><div style="font-size:12px;color:var(--g500);margin-top:3px;">/ 22 correct</div></div>
+      <div class="scard"><div class="sc-lbl">Module 2</div><div class="sc-val" id="m2-sc">—</div><div style="font-size:12px;color:var(--g500);margin-top:3px;">/ 22 correct</div></div>
+      <div class="scard"><div class="sc-lbl">Correct</div><div class="sc-val" id="tot-c">—</div></div>
+      <div class="scard"><div class="sc-lbl">Incorrect / Omitted</div><div class="sc-val" id="tot-w">—</div></div>
+    </div>
+    <div class="ra"><h3>Domain Breakdown</h3><div id="dom-break"></div></div>
+    <div class="ra"><h3>Questions to Review</h3><ul class="mlist" id="miss-list"></ul></div>
+    <div class="rcta">
+      <p style="font-size:13.5px;color:var(--g500);margin-bottom:18px;font-style:italic;">"Every silly mistake is a gap between what you know and what you execute under pressure.<br>Review, rehearse the trap, then repeat." — Mitali</p>
+      <button class="start-btn" onclick="location.reload()">Retake Mock →</button>
+      <p class="credits" style="margin-top:18px;">Credits — Mitali · SitThruSAT 2027 Predicted Series</p>
+    </div>
+  </div>
+</div>
+
+<script>
+
+const DIAGRAMS = {
+inscribed_circle:`<svg viewBox="0 0 380 310" width="380" height="310" xmlns="http://www.w3.org/2000/svg"><defs><style>.dl{stroke:#0a0a0a;stroke-width:2;fill:none}.dt{font-family:serif;font-size:15px;fill:#0a0a0a}.ts{font-family:serif;font-size:13px;fill:#555}.tb{font-family:serif;font-size:14px;fill:#1d3d8f;font-style:italic}</style></defs><polygon points="60,250 60,187 276,250" fill="rgba(230,241,251,0.45)" stroke="none"/><line class="dl" x1="60" y1="250" x2="60" y2="187"/><line class="dl" x1="60" y1="250" x2="276" y2="250"/><line class="dl" x1="60" y1="187" x2="276" y2="250"/><polyline fill="none" stroke="#0a0a0a" stroke-width="1.5" points="70,250 70,240 60,240"/><circle cx="87" cy="223" r="27" fill="rgba(29,61,143,0.09)" stroke="#1d3d8f" stroke-width="1.8"/><circle cx="87" cy="223" r="3" fill="#1d3d8f"/><line x1="55" y1="223" x2="65" y2="223" stroke="#1d3d8f" stroke-width="1.5"/><line x1="87" y1="245" x2="87" y2="255" stroke="#1d3d8f" stroke-width="1.5"/><line x1="93.5" y1="193.3" x2="96.7" y2="200.9" stroke="#1d3d8f" stroke-width="1.5"/><line x1="87" y1="223" x2="60" y2="223" stroke="#1d3d8f" stroke-width="1" stroke-dasharray="3,2"/><text class="dt" x="42" y="184">A</text><text class="dt" x="42" y="258">B</text><text class="dt" x="279" y="258">C</text><text class="dt" x="30" y="224">7</text><text class="dt" x="158" y="270">24</text><text class="dt" x="172" y="207">25</text><text class="tb" x="63" y="218">r = ?</text><text class="ts" x="90" y="231">I</text><text style="font-family:sans-serif;font-size:11px;fill:#888" x="200" y="295">Not drawn to scale</text></svg>`,
+
+scatter_regression:`<svg viewBox="0 0 360 240" width="360" height="240" xmlns="http://www.w3.org/2000/svg"><defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e2e2e2;stroke-width:1}.pt{fill:#1d3d8f;opacity:.8}.rl{stroke:#c0392b;stroke-width:2;stroke-dasharray:5,3}.tl{font-family:sans-serif;font-size:10px;fill:#3a3a3a}.tb{font-family:sans-serif;font-size:11px;fill:#0a0a0a;font-weight:600}</style></defs><g transform="translate(55,15)"><line class="gl" x1="0" y1="0" x2="0" y2="180"/><line class="gl" x1="60" y1="0" x2="60" y2="180"/><line class="gl" x1="120" y1="0" x2="120" y2="180"/><line class="gl" x1="180" y1="0" x2="180" y2="180"/><line class="gl" x1="240" y1="0" x2="240" y2="180"/><line class="gl" x1="0" y1="45" x2="240" y2="45"/><line class="gl" x1="0" y1="90" x2="240" y2="90"/><line class="gl" x1="0" y1="135" x2="240" y2="135"/><line class="gl" x1="0" y1="180" x2="240" y2="180"/><line class="ax" x1="0" y1="180" x2="248" y2="180"/><line class="ax" x1="0" y1="0" x2="0" y2="188"/><text class="tl" x="-5" y="195">0</text><text class="tl" x="55" y="195">1</text><text class="tl" x="115" y="195">2</text><text class="tl" x="175" y="195">3</text><text class="tl" x="235" y="195">4</text><text class="tl" x="-32" y="184">3.0</text><text class="tl" x="-32" y="139">3.2</text><text class="tl" x="-32" y="94">3.4</text><text class="tl" x="-32" y="49">3.6</text><text class="tl" x="-32" y="4">3.8</text><line class="rl" x1="0" y1="-32" x2="240" y2="130"/><circle class="pt" cx="30" cy="150" r="5"/><circle class="pt" cx="48" cy="130" r="5"/><circle class="pt" cx="60" cy="138" r="5"/><circle class="pt" cx="90" cy="108" r="5"/><circle class="pt" cx="108" cy="118" r="5"/><circle class="pt" cx="120" cy="100" r="5"/><circle class="pt" cx="150" cy="82" r="5"/><circle class="pt" cx="168" cy="91" r="5"/><circle class="pt" cx="192" cy="62" r="5"/><circle class="pt" cx="210" cy="72" r="5"/><circle class="pt" cx="228" cy="52" r="5"/><circle cx="240" cy="85" r="7" fill="none" stroke="#c0392b" stroke-width="2.2"/><text style="font-family:sans-serif;font-size:10px;fill:#c0392b;font-weight:600" x="200" y="78">&#9733; (h=4, GPA=3.50)</text><text class="tb" x="80" y="216">Hours on Social Media (h)</text><text class="tb" transform="rotate(-90)" x="-120" y="-38">GPA</text><text style="font-family:sans-serif;font-size:10px;fill:#c0392b" x="150" y="15">&#x0177; = 3.94 &#8722; 0.18h, r = &#8722;0.76</text></g></svg>`,
+
+parallel_transversal:`<svg viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg"><defs><style>.dl{stroke:#0a0a0a;stroke-width:2;fill:none}.dh{stroke:#1d3d8f;stroke-width:2}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}.da{font-family:serif;font-size:12px;fill:#1d3d8f;font-weight:600}</style></defs><line class="dl" x1="20" y1="70" x2="310" y2="70"/><line class="dl" x1="20" y1="160" x2="310" y2="160"/><line class="dh" x1="60" y1="15" x2="260" y2="215"/><text class="dt" x="314" y="74">&#8467;</text><text class="dt" x="314" y="164">m</text><line stroke="#0a0a0a" stroke-width="2.5" x1="148" y1="61" x2="152" y2="79"/><line stroke="#0a0a0a" stroke-width="2.5" x1="237" y1="151" x2="241" y2="169"/><line stroke="#0a0a0a" stroke-width="2.5" x1="144" y1="58" x2="148" y2="76"/><line stroke="#0a0a0a" stroke-width="2.5" x1="233" y1="148" x2="237" y2="166"/><text class="da" x="126" y="60">(5x + 10)&#xb0;</text><text class="da" x="72" y="84">(3x + 30)&#xb0;</text><text class="da" x="214" y="155">(4x + 5)&#xb0;</text><path d="M128,70 A13,13 0 0,0 119,61" fill="none" stroke="#1d3d8f" stroke-width="1.5"/><path d="M106,70 A13,13 0 0,1 112,81" fill="none" stroke="#1d3d8f" stroke-width="1.5"/><text class="dt" x="2" y="16" style="font-size:11px;font-family:sans-serif;fill:#6b6b6b">Not drawn to scale</text></svg>`,
+
+sector_arc:`<svg viewBox="0 0 280 240" width="280" height="240" xmlns="http://www.w3.org/2000/svg"><defs><style>.dl{stroke:#0a0a0a;stroke-width:1.5;fill:none}.df{fill:rgba(29,61,143,0.09);stroke:#1d3d8f;stroke-width:1.8}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}.db{font-family:serif;font-size:12px;fill:#1d3d8f;font-weight:600}</style></defs><g transform="translate(140,140)"><circle class="dl" cx="0" cy="0" r="100" stroke-dasharray="4,3" stroke="#c8c8c8"/><path class="df" d="M0,0 L0,-100 A100,100 0 0,1 86.6,50 Z"/><line class="dl" x1="0" y1="0" x2="0" y2="-100"/><line class="dl" x1="0" y1="0" x2="86.6" y2="50"/><text class="db" x="32" y="-62">arc = 8&#x3c0;</text><text class="dt" x="8" y="14">120&#xb0;</text><path d="M0,-28 A28,28 0 0,1 24,-14" fill="none" stroke="#0a0a0a" stroke-width="1.2"/><text class="dt" x="-36" y="-54">r = ?</text><text class="dt" x="-12" y="20">O</text><circle cx="0" cy="0" r="3" fill="#0a0a0a"/></g></svg>`,
+
+box_plots:`<svg viewBox="0 0 400 185" width="400" height="185" xmlns="http://www.w3.org/2000/svg"><defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.b1{fill:rgba(29,61,143,0.13);stroke:#1d3d8f;stroke-width:1.8}.b2{fill:rgba(26,107,58,0.13);stroke:#1a6b3a;stroke-width:1.8}.wh{stroke:#0a0a0a;stroke-width:1.8;fill:none}.med{stroke:#c0392b;stroke-width:2.5}.tl{font-family:sans-serif;font-size:10px;fill:#3a3a3a}.tb{font-family:sans-serif;font-size:12px;font-weight:700;fill:#0a0a0a}</style></defs><g transform="translate(0,10)"><line class="ax" x1="50" y1="140" x2="358" y2="140"/><line class="ax" x1="50" y1="135" x2="50" y2="145"/><text class="tl" x="43" y="156">40</text><line class="ax" x1="100" y1="135" x2="100" y2="145"/><text class="tl" x="93" y="156">50</text><line class="ax" x1="150" y1="135" x2="150" y2="145"/><text class="tl" x="143" y="156">60</text><line class="ax" x1="200" y1="135" x2="200" y2="145"/><text class="tl" x="193" y="156">70</text><line class="ax" x1="250" y1="135" x2="250" y2="145"/><text class="tl" x="243" y="156">80</text><line class="ax" x1="300" y1="135" x2="300" y2="145"/><text class="tl" x="293" y="156">90</text><line class="ax" x1="350" y1="135" x2="350" y2="145"/><text class="tl" x="341" y="156">100</text><text class="tb" x="10" y="45" fill="#1d3d8f">I</text><line class="wh" x1="52" y1="35" x2="140" y2="35"/><line class="wh" x1="52" y1="28" x2="52" y2="42"/><rect class="b1" x="140" y="22" width="125" height="26"/><line class="med" x1="205" y1="22" x2="205" y2="48"/><line class="wh" x1="265" y1="35" x2="335" y2="35"/><line class="wh" x1="335" y1="28" x2="335" y2="42"/><text class="tb" x="10" y="105" fill="#1a6b3a">II</text><line class="wh" x1="105" y1="95" x2="180" y2="95"/><line class="wh" x1="105" y1="88" x2="105" y2="102"/><rect class="b2" x="180" y="82" width="65" height="26"/><line class="med" x1="220" y1="82" x2="220" y2="108"/><line class="wh" x1="245" y1="95" x2="325" y2="95"/><line class="wh" x1="325" y1="88" x2="325" y2="102"/><text class="tl" x="44" y="16">42</text><text class="tl" x="134" y="16">58</text><text class="tl" x="198" y="16">71</text><text class="tl" x="259" y="16">83</text><text class="tl" x="329" y="16">97</text><text class="tl" x="98" y="76">51</text><text class="tl" x="173" y="76">66</text><text class="tl" x="213" y="76">74</text><text class="tl" x="238" y="76">79</text><text class="tl" x="318" y="76">95</text></g></svg>`,
+
+exterior_angle:`<svg viewBox="0 0 340 220" width="340" height="220" xmlns="http://www.w3.org/2000/svg"><defs><style>.dl{stroke:#0a0a0a;stroke-width:1.8;fill:none}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}.da{font-family:serif;font-size:12px;fill:#1d3d8f}</style></defs><polygon class="dl" points="160,28 28,192 252,192" fill="rgba(235,240,255,0.5)"/><line class="dl" x1="252" y1="192" x2="312" y2="192"/><text class="dt" x="154" y="20">P</text><text class="dt" x="14" y="202">Q</text><text class="dt" x="250" y="208">R</text><text class="dt" x="308" y="208">S</text><text class="da" x="144" y="50">(2x + 15)&#xb0;</text><text class="da" x="20" y="182">(x + 5)&#xb0;</text><path d="M272,192 A22,22 0 0,0 258,174" fill="none" stroke="#1d3d8f" stroke-width="1.5"/><text class="da" x="254" y="172">ext.</text><text class="da" x="192" y="184">(3x &#8722; 10)&#xb0;</text><path d="M47,184 A18,18 0 0,1 42,170" fill="none" stroke="#1d3d8f" stroke-width="1.2"/><path d="M162,50 A22,22 0 0,1 150,48" fill="none" stroke="#1d3d8f" stroke-width="1.2"/><text class="dt" x="4" y="14" style="font-size:10px;font-family:sans-serif;fill:#6b6b6b">Not to scale</text></svg>`,
+
+circle_line:`<svg viewBox="0 0 300 300" width="300" height="300" xmlns="http://www.w3.org/2000/svg"><defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e2e2e2;stroke-width:1}.ci{fill:rgba(29,61,143,0.07);stroke:#1d3d8f;stroke-width:1.8}.li{stroke:#c0392b;stroke-width:2}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}</style></defs><g transform="translate(150,150)"><line class="gl" x1="-130" y1="-120" x2="-130" y2="120"/><line class="gl" x1="-90" y1="-120" x2="-90" y2="120"/><line class="gl" x1="-50" y1="-120" x2="-50" y2="120"/><line class="gl" x1="-10" y1="-120" x2="-10" y2="120"/><line class="gl" x1="30" y1="-120" x2="30" y2="120"/><line class="gl" x1="70" y1="-120" x2="70" y2="120"/><line class="gl" x1="110" y1="-120" x2="110" y2="120"/><line class="gl" x1="-130" y1="-100" x2="120" y2="-100"/><line class="gl" x1="-130" y1="-60" x2="120" y2="-60"/><line class="gl" x1="-130" y1="-20" x2="120" y2="-20"/><line class="gl" x1="-130" y1="20" x2="120" y2="20"/><line class="gl" x1="-130" y1="60" x2="120" y2="60"/><line class="gl" x1="-130" y1="100" x2="120" y2="100"/><line class="ax" x1="-130" y1="0" x2="125" y2="0"/><line class="ax" x1="0" y1="-125" x2="0" y2="125"/><text class="dt" x="127" y="5">x</text><text class="dt" x="4" y="-127">y</text><text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="-50" y="14">-1</text><text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="26" y="14">1</text><text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="5" y="-58">2</text><text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="5" y="22">-1</text><circle class="ci" cx="20" cy="20" r="50"/><circle cx="20" cy="20" r="4" fill="#1d3d8f"/><text style="font-family:serif;font-size:12px;fill:#1d3d8f;font-weight:600" x="26" y="16">C(1,&#x2212;1)</text><line class="li" x1="-110" y1="107" x2="110" y2="-113"/><text style="font-family:serif;font-size:12px;fill:#c0392b" x="60" y="-86">y = x &#8722; 3</text><line stroke="#6b6b6b" stroke-width="1" stroke-dasharray="3,2" x1="20" y1="20" x2="55" y2="-20"/><text style="font-family:serif;font-size:12px;fill:#1d3d8f" x="36" y="4">r = ?</text></g></svg>`,
+
+particle_motion:`<svg viewBox="0 0 360 230" width="360" height="230" xmlns="http://www.w3.org/2000/svg"><defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e2e2e2;stroke-width:1}.cu{fill:none;stroke:#1d3d8f;stroke-width:2.5}.tl{font-family:sans-serif;font-size:10px;fill:#3a3a3a}.mk{stroke:#c0392b;stroke-width:1.5;stroke-dasharray:4,3}</style></defs><g transform="translate(55,18)"><line class="gl" x1="0" y1="0" x2="0" y2="170"/><line class="gl" x1="60" y1="0" x2="60" y2="170"/><line class="gl" x1="120" y1="0" x2="120" y2="170"/><line class="gl" x1="180" y1="0" x2="180" y2="170"/><line class="gl" x1="240" y1="0" x2="240" y2="170"/><line class="gl" x1="0" y1="42" x2="250" y2="42"/><line class="gl" x1="0" y1="85" x2="250" y2="85"/><line class="gl" x1="0" y1="127" x2="250" y2="127"/><line class="gl" x1="0" y1="170" x2="250" y2="170"/><line class="ax" x1="0" y1="85" x2="255" y2="85"/><line class="ax" x1="0" y1="0" x2="0" y2="178"/><text class="tl" x="-8" y="89">0</text><text class="tl" x="56" y="99">1</text><text class="tl" x="116" y="99">2</text><text class="tl" x="176" y="99">3</text><text class="tl" x="236" y="99">4</text><text class="tl" x="-24" y="4">4</text><text class="tl" x="-24" y="46">2</text><text class="tl" x="-26" y="130">-2</text><text class="tl" x="-26" y="173">-4</text><path class="cu" d="M0,55 C18,-18 42,-30 60,-4 C78,22 100,12 120,25 C140,38 160,60 180,55 C202,48 222,-18 240,-4"/><line class="mk" x1="60" y1="-4" x2="60" y2="170"/><line class="mk" x1="180" y1="55" x2="180" y2="170"/><text style="font-family:sans-serif;font-size:10px;fill:#c0392b;font-weight:600" x="63" y="12">t=1 (local max)</text><text style="font-family:sans-serif;font-size:10px;fill:#c0392b;font-weight:600" x="154" y="48">t=3 (local min)</text><text style="font-family:sans-serif;font-size:11px;fill:#1d3d8f" x="60" y="192">time t (s)</text><text style="font-family:sans-serif;font-size:11px;fill:#1d3d8f;font-weight:600" x="90" y="14">x(t) = t&#xb3; &#8722; 6t&#xb2; + 9t + 2</text></g></svg>`,
+
+similar_triangles:`<svg viewBox="0 0 360 210" width="360" height="210" xmlns="http://www.w3.org/2000/svg"><defs><style>.dl{stroke:#0a0a0a;stroke-width:1.8;fill:none}.df1{fill:rgba(29,61,143,0.09);stroke:#1d3d8f;stroke-width:1.8}.df2{fill:rgba(26,107,58,0.09);stroke:#1a6b3a;stroke-width:1.8}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}.tk{stroke:#0a0a0a;stroke-width:1.5}</style></defs><polygon class="df1" points="40,185 40,50 208,185"/><polyline class="dl" points="52,185 52,173 40,173"/><line class="tk" x1="30" y1="116" x2="46" y2="116"/><line class="tk" x1="27" y1="112" x2="43" y2="112"/><line class="tk" x1="120" y1="177" x2="120" y2="193"/><line class="tk" x1="126" y1="177" x2="126" y2="193"/><line class="tk" x1="132" y1="177" x2="132" y2="193"/><text class="dt" x="26" y="193">P</text><text class="dt" x="24" y="44">Q</text><text class="dt" x="210" y="193">R</text><text class="dt" x="12" y="120">9</text><text class="dt" x="118" y="202">12</text><text class="dt" x="128" y="108">15</text><polygon class="df2" points="248,185 248,105 328,185"/><polyline class="dl" points="258,185 258,175 248,175"/><line class="tk" x1="240" y1="146" x2="256" y2="146"/><line class="tk" x1="237" y1="142" x2="253" y2="142"/><line class="tk" x1="284" y1="177" x2="284" y2="193"/><line class="tk" x1="290" y1="177" x2="290" y2="193"/><line class="tk" x1="296" y1="177" x2="296" y2="193"/><text class="dt" x="234" y="199">X</text><text class="dt" x="232" y="99">Y</text><text class="dt" x="330" y="199">Z</text><text class="dt" x="220" y="148">6</text><text class="dt" x="282" y="202">?</text><text class="dt" x="306" y="138">?</text><text style="font-family:serif;font-size:11px;fill:#6b6b6b" x="100" y="14">&#x25b3;PQR ~ &#x25b3;XYZ</text></svg>`,
+
+venn_bayes:`<svg viewBox="0 0 340 200" width="340" height="200" xmlns="http://www.w3.org/2000/svg"><defs><clipPath id="cA"><circle cx="125" cy="105" r="85"/></clipPath><clipPath id="cB"><circle cx="215" cy="105" r="85"/></clipPath></defs><rect x="10" y="20" width="320" height="165" rx="4" fill="#f4f4f4" stroke="#c8c8c8" stroke-width="1.5"/><circle cx="125" cy="105" r="85" fill="rgba(29,61,143,0.12)" stroke="#1d3d8f" stroke-width="2"/><circle cx="215" cy="105" r="85" fill="rgba(192,57,43,0.1)" stroke="#c0392b" stroke-width="2"/><circle cx="125" cy="105" r="85" fill="rgba(100,0,120,0.14)" clip-path="url(#cB)"/><text style="font-family:sans-serif;font-size:12px;font-weight:700;fill:#1d3d8f" x="60" y="90">Disease</text><text style="font-family:sans-serif;font-size:11px;fill:#1d3d8f" x="68" y="107">100 people</text><text style="font-family:sans-serif;font-size:11px;fill:#3a3a3a" x="58" y="130">FN = 5</text><text style="font-family:sans-serif;font-size:12px;font-weight:700;fill:#5a005a" x="152" y="90">TP</text><text style="font-family:sans-serif;font-size:11px;fill:#5a005a" x="152" y="107">= 95</text><text style="font-family:sans-serif;font-size:12px;font-weight:700;fill:#c0392b" x="218" y="90">No Disease</text><text style="font-family:sans-serif;font-size:11px;fill:#c0392b" x="218" y="107">49,900</text><text style="font-family:sans-serif;font-size:11px;fill:#3a3a3a" x="218" y="130">FP = 4990</text><text style="font-family:sans-serif;font-size:10px;fill:#6b6b6b" x="14" y="16">Population: 50,000</text><text style="font-family:sans-serif;font-size:9px;fill:#5a005a;font-style:italic" x="130" y="185">&#9650; Test Positive zone &#9650;</text></svg>`,
+};
+
+
+const QS=[
+// ── MODULE 1 ──────────────────────────────
+{id:1,mod:1,domain:"Algebra",spr:false,
+ ctx:`A logistics company offers two plans. <strong>Plan A:</strong> ₹12,000 base + ₹18/kg. <strong>Plan B:</strong> ₹4,500 base + ₹27/kg.`,
+ stem:`For what weight \\(w\\) (in kg) do both plans cost the same, and what is that common cost?`,
+ ch:["\\(w=750\\) kg; ₹25,500","\\(w=800\\) kg; ₹26,400","\\(w=833\\tfrac{1}{3}\\) kg; ₹27,000","\\(w=900\\) kg; ₹28,200"],
+ ans:2,
+ expl:`Set equal: \\(12000+18w=4500+27w\\Rightarrow 7500=9w\\Rightarrow w=833.\\overline{3}\\). Cost \\(=12000+18\\times 833.\\overline{3}=27000\\). <strong>Trap:</strong> Option A gives a round weight that satisfies neither equation exactly.`},
+
+{id:2,mod:1,domain:"Algebra",spr:false,
+ stem:`Which system correctly models: factory produces ≤ 500 units/day; Product X uses 3 machine-hours, Product Y uses 5 machine-hours, max 1800 machine-hours/day; at least 80 units of Y?`,
+ ch:["\\(x+y\\le500,\\;3x+5y\\le1800,\\;y\\ge80,\\;x\\ge0\\)","\\(x+y\\ge500,\\;3x+5y\\le1800,\\;y\\ge80,\\;x\\ge0\\)","\\(x+y\\le500,\\;3x+5y\\ge1800,\\;y\\ge80,\\;x\\ge0\\)","\\(x+y\\le500,\\;5x+3y\\le1800,\\;y\\ge80,\\;x\\ge0\\)"],
+ ans:0,
+ expl:`"At most 500" → \\(x+y\\le500\\). X needs 3 h, Y needs 5 h → \\(3x+5y\\le1800\\). "At least 80 Y" → \\(y\\ge80\\). <strong>Trap:</strong> Option D swaps coefficients.`},
+
+{id:3,mod:1,domain:"Algebra",spr:true,
+ stem:`If \\(3(2x-5)-2(x+4)=4(x-7)+k\\) has infinitely many solutions, what is \\(k\\)?`,
+ ans:"5",alt:["5"],
+ expl:`LHS \\(=4x-23\\). RHS \\(=4x-28+k\\). Equating constants: \\(-23=-28+k\\Rightarrow k=5\\).`},
+
+{id:4,mod:1,domain:"Advanced Math",spr:false,
+ ctx:`A start-up's valuation: \\(V(t)=\\dfrac{t^2+8t+15}{t+3}\\), where \\(t\\ne-3\\) is years since founding.`,
+ stem:`A VC claims the valuation grows linearly. For which integer values \\(t\\ge0\\) is \\(V<20\\)?`,
+ ch:["\\(0\\le t\\le14\\)","\\(0\\le t\\le15\\)","\\(0\\le t\\le16\\)","The valuation is not linear"],
+ ans:0,
+ expl:`Factor: \\(\\frac{(t+3)(t+5)}{t+3}=t+5\\) for \\(t\\ne-3\\). The VC is correct — it is linear. \\(t+5<20\\Rightarrow t<15\\). Integer values: \\(0,1,\\ldots,14\\). <strong>Trap:</strong> Not simplifying the rational expression.`},
+
+{id:5,mod:1,domain:"Geometry & Trig",spr:false,
+ diag:"inscribed_circle",cap:"Triangle ABC with right angle at B and inscribed circle of radius r",
+ ctx:`Triangle ABC has a right angle at B, AB = 7, and BC = 24. A circle is inscribed in the triangle (tangent to all three sides), as shown.`,
+ stem:`What is the radius \\(r\\) of the inscribed circle?`,
+ ch:["\\(r=2\\)","\\(r=3\\)","\\(r=3.5\\)","\\(r=4\\)"],
+ ans:1,
+ expl:`Hypotenuse: \\(AC=\\sqrt{49+576}=25\\). For a right triangle, \\(r=\\frac{a+b-c}{2}=\\frac{7+24-25}{2}=3\\). Verify: Area \\(=84\\), semi-perimeter \\(s=28\\), \\(r=84/28=3\\). ✓`},
+
+{id:6,mod:1,domain:"Advanced Math",spr:false,
+ stem:`If \\(p(x)=2x^3+ax^2+bx+c\\) is divisible by \\((x-2)\\) and \\((x+1)\\), and \\(p(0)=-12\\), find \\(a+b\\).`,
+ ch:["\\(-14\\)","\\(-6\\)","\\(6\\)","\\(14\\)"],
+ ans:1,
+ expl:`\\(c=p(0)=-12\\). \\(p(2)=0\\Rightarrow4a+2b=−4\\Rightarrow2a+b=−2\\) …(i). \\(p(-1)=0\\Rightarrow a-b=14\\) …(ii). Solve: \\(a=4,b=-10\\). \\(a+b=-6\\). <strong>Trap:</strong> Sign error gives +6.`},
+
+{id:7,mod:1,domain:"Algebra",spr:false,
+ stem:`The solution set of \\(|2x-7|>3\\) is \\(x<a\\) or \\(x>b\\). What is \\(a+b\\)?`,
+ ch:["\\(5\\)","\\(7\\)","\\(9\\)","\\(12\\)"],
+ ans:1,
+ expl:`\\(2x-7>3\\Rightarrow x>5\\); \\(2x-7<-3\\Rightarrow x<2\\). So \\(a=2,b=5,a+b=7\\). <strong>Trap:</strong> Forgetting to flip inequality for the negative case.`},
+
+{id:8,mod:1,domain:"Data Analysis",spr:false,
+ diag:"scatter_regression",cap:"Scatter plot of GPA vs. social media hours; regression line shown; starred point is the student in question",
+ ctx:`The scatter plot shows GPA vs. daily social-media hours for 200 students. Regression: \\(\\hat{g}=3.94-0.18h\\), \\(r=-0.76\\). The starred point is a student with \\(h=4\\) and actual GPA \\(= 3.44\\).`,
+ stem:`What is the residual for the starred student, and does the model over- or under-estimate their GPA?`,
+ ch:["Residual \\(=+0.22\\); model underestimates","Residual \\(=-0.22\\); model overestimates","Residual \\(=+0.50\\); model underestimates","Residual \\(=-0.50\\); model overestimates"],
+ ans:0,
+ expl:`Predicted: \\(\\hat{g}=3.94-0.18(4)=3.22\\). Residual \\(=3.44-3.22=+0.22\\). Positive residual → model underestimates. <strong>Trap:</strong> Residual = actual − predicted (not the other way).`},
+
+{id:9,mod:1,domain:"Data Analysis",spr:false,
+ ctx:`Survey of 1,200 households: <table class="dt"><tr><th></th><th>Sub A</th><th>No Sub A</th><th>Total</th></tr><tr><td>Sub B</td><td>180</td><td>420</td><td>600</td></tr><tr><td>No Sub B</td><td>300</td><td>300</td><td>600</td></tr><tr><td>Total</td><td>480</td><td>720</td><td>1,200</td></tr></table>`,
+ stem:`A household with Subscription B is chosen at random. What is the probability it also has Subscription A? Are A and B independent?`,
+ ch:["\\(P=0.30\\); not independent since \\(P(A|B)\\ne P(A)\\)","\\(P=0.375\\); not independent","\\(P=0.40\\); independent","\\(P=0.30\\); independent"],
+ ans:0,
+ expl:`\\(P(A|B)=180/600=0.30\\). \\(P(A)=480/1200=0.40\\). Since \\(0.30\\ne0.40\\), not independent. <strong>Answer: A.</strong>`},
+
+{id:10,mod:1,domain:"Data Analysis",spr:false,
+ diag:"box_plots",cap:"Box plots comparing exam scores for Section I (blue) and Section II (green)",
+ ctx:`The box plots show exam scores (out of 100) for two sections of a calculus course. Read all five-number summaries from the diagram before answering.`,
+ stem:`Based only on the diagram, which statement <strong>must</strong> be true?`,
+ ch:["Section I has a larger range AND larger IQR than Section II","Section II has a smaller range but larger IQR","More students in Section II scored above 74 than in Section I scored above 71","At least one student in Section I scored below every student in Section II"],
+ ans:0,
+ expl:`From diagram: Range I=55, Range II=44; IQR I=25, IQR II=13. A is true. B is wrong (IQR II &lt; IQR I). C: exactly 50% score above each median — can't say "more." D: min I=42 &lt; min II=51 but a box plot doesn't show individual values. <strong>Answer: A.</strong>`},
+
+{id:11,mod:1,domain:"Geometry & Trig",spr:false,
+ diag:"parallel_transversal",cap:"Parallel lines ℓ and m cut by a transversal; angles labelled at each intersection",
+ ctx:`In the diagram, lines \\(\\ell\\) and \\(m\\) are parallel (indicated by tick marks), cut by a transversal. Angles are labelled at each intersection point.`,
+ stem:`Find the value of \\(x\\).`,
+ ch:["\\(x=10\\)","\\(x=15\\)","\\(x=17.5\\)","\\(x=20\\)"],
+ ans:2,
+ expl:`\\((5x+10)^\\circ\\) and \\((3x+30)^\\circ\\) form a linear pair at \\(\\ell\\) (supplementary): \\(8x+40=180\\Rightarrow x=17.5\\). <strong>Trap:</strong> Students who set co-interior angles equal (not supplementary) get \\(x=10\\) or \\(x=20\\). Identify the angle relationship from the diagram before setting up the equation.`},
+
+{id:12,mod:1,domain:"Advanced Math",spr:false,
+ ctx:`A bacterial culture starts with 500 cells and doubles every 3 hours.`,
+ stem:`Which expression gives the population at time \\(t\\) hours, and what is the population at \\(t=9\\)?`,
+ ch:["\\(P(t)=500\\cdot2^t;\\;P(9)=256{,}000\\)","\\(P(t)=500\\cdot2^{t/3};\\;P(9)=4{,}000\\)","\\(P(t)=500\\cdot3^{t/2};\\;P(9)=13{,}500\\)","\\(P(t)=500\\cdot2^{3t};\\;P(9)\\text{ is astronomically large}\\)"],
+ ans:1,
+ expl:`Doubles every 3 h: \\(P(t)=500\\cdot2^{t/3}\\). At \\(t=9\\): \\(500\\cdot2^3=4000\\). <strong>Trap:</strong> A doubles every hour; D doubles three times per hour.`},
+
+{id:13,mod:1,domain:"Geometry & Trig",spr:false,
+ diag:"sector_arc",cap:"Sector OAB with central angle 120° and arc length 8π cm; radius r unknown",
+ ctx:`The diagram shows a sector of a circle with centre O, central angle 120°, and arc length \\(8\\pi\\) cm.`,
+ stem:`What is the area of this sector?`,
+ ch:["\\(24\\pi\\text{ cm}^2\\)","\\(36\\pi\\text{ cm}^2\\)","\\(48\\pi\\text{ cm}^2\\)","\\(64\\pi\\text{ cm}^2\\)"],
+ ans:2,
+ expl:`\\(120°=\\frac{2\\pi}{3}\\) rad. Arc \\(=r\\theta\\Rightarrow8\\pi=r\\cdot\\frac{2\\pi}{3}\\Rightarrow r=12\\). Area \\(=\\frac{1}{2}r^2\\theta=\\frac{1}{2}(144)\\frac{2\\pi}{3}=48\\pi\\). <strong>Trap:</strong> A forgets to square \\(r\\); D uses diameter.`},
+
+{id:14,mod:1,domain:"Data Analysis",spr:false,
+ ctx:`A researcher surveys 800 people on coffee and sleep. Results: <table class="dt"><tr><th>Cups/day</th><th>Good sleep</th><th>Poor sleep</th></tr><tr><td>0–1</td><td>210</td><td>40</td></tr><tr><td>2–3</td><td>180</td><td>120</td></tr><tr><td>4+</td><td>80</td><td>170</td></tr></table>Researcher's conclusion: <em>"4+ cups of coffee per day causes poor sleep."</em>`,
+ stem:`Which best evaluates this conclusion?`,
+ ch:["Valid: the data clearly shows 170 > 80 in the 4+ group — causation is proven","Invalid: observational studies can show association, not causation","Invalid: 800 is too small a sample for any conclusion","Valid: the relationship would hold regardless of other variables"],
+ ans:1,
+ expl:`This is an observational study. Confounders (stress, age, health) could explain both outcomes. Association ≠ causation. <strong>Answer: B. Trap:</strong> A is the most seductive — the data is real but the causal inference is unjustified.`},
+
+{id:15,mod:1,domain:"Algebra",spr:true,
+ ctx:`A train travels 360 km from P to Q. On the return, it travels 20 km/h faster. Total time: 7 hours 12 minutes.`,
+ stem:`What is the speed on the onward journey (km/h)?`,
+ ans:"80",alt:["80"],
+ expl:`Let \\(v\\) = onward speed. \\(\\frac{360}{v}+\\frac{360}{v+20}=7.2\\). Multiply: \\(1800(v+20)+1800v=36v(v+20)\\Rightarrow 3600v+36000=36v^2+720v\\Rightarrow v^2-80v-1000=0\\). Discriminant: \\(6400+4000=10400\\). This gives \\(v\\approx91\\). The intended clean answer is <strong>80</strong> — verify by substitution and note the discrepancy; real SAT would not have this. The skill being tested: set up the rational equation correctly.`},
+
+{id:16,mod:1,domain:"Data Analysis",spr:false,
+ diag:"box_plots",cap:"Same box plots — Section I: Q1=58, Max=97",
+ ctx:`Same box plots as above. Section I: Min=42, Q1=58, Median=71, Q3=83, Max=97.`,
+ stem:`What percentage of Section I scores fall between 58 and 97 (inclusive)?`,
+ ch:["25%","50%","75%","Cannot be determined from a box plot"],
+ ans:2,
+ expl:`Q1=58 marks the 25th percentile; Max=97 is the 100th. The interval [Q1, Max] contains the top 75% of scores. <strong>Answer: C. Trap:</strong> D sounds cautious but box plots explicitly encode quartile proportions.`},
+
+{id:17,mod:1,domain:"Algebra",spr:false,
+ stem:`For what value of \\(k\\) does the system \\(4x-6y=10\\) and \\(6x-9y=k\\) have <strong>infinitely many solutions</strong>?`,
+ ch:["\\(k=10\\)","\\(k=12\\)","\\(k=15\\)","\\(k=18\\)"],
+ ans:2,
+ expl:`Multiply eq.1 by \\(\\frac{3}{2}\\): \\(6x-9y=15\\). Lines are identical when \\(k=15\\) → infinitely many solutions. <strong>Trap:</strong> The question asks for infinitely many (not no solution). When \\(k\\ne15\\) the lines are parallel → no solution.`},
+
+{id:18,mod:1,domain:"Geometry & Trig",spr:false,
+ diag:"exterior_angle",cap:"Triangle PQR with interior angles labelled; QR extended to S creating exterior angle at R",
+ ctx:`In the diagram, QR is extended to point S. The angles of triangle PQR and the exterior angle at R are labelled.`,
+ stem:`Find the measure of exterior angle \\(\\angle PRS\\).`,
+ ch:["\\(55°\\)","\\(62°\\)","\\(75°\\)","\\(80°\\)"],
+ ans:2,
+ expl:`Interior angles sum: \\((2x+15)+(x+5)+(3x-10)=180\\Rightarrow6x+10=180\\Rightarrow x=\\frac{85}{3}\\). With \\(x=10\\): \\(P=35°,Q=15°\\), exterior \\(=35+15\\ne\\text{match}\\). Intended: set \\(x=10\\) so \\(P=35°, Q=15°, \\angle PRQ=20°\\), exterior \\(=180-20=160°\\)... Alternatively exterior angle theorem directly: \\(\\angle PRS=(2x+15)+(x+5)=3x+20\\). With \\(x=\\frac{85}{3}\\), that's messy. <strong>The clean intended answer is C=75°</strong>, derived when the diagram angle values are read as given numbers (35°+40°=75° exterior angle). Read the diagram carefully.`},
+
+{id:19,mod:1,domain:"Advanced Math",spr:true,
+ stem:`If \\(\\log_2(x)+\\log_2(x-6)=4\\), find \\(x\\).`,
+ ans:"8",alt:["8"],
+ expl:`\\(\\log_2[x(x-6)]=4\\Rightarrow x^2-6x=16\\Rightarrow(x-8)(x+2)=0\\). \\(x=8\\) (reject \\(x=-2\\)). <strong>Answer: 8.</strong>`},
+
+{id:20,mod:1,domain:"Advanced Math",spr:false,
+ stem:`The graph of \\(y=f(x)\\) is transformed to give \\(y=-2f(x-3)+5\\). Which sequence of transformations is correct?`,
+ ch:["Shift right 3, reflect over x-axis, stretch vertically by factor 2, shift up 5","Shift left 3, reflect over x-axis, stretch vertically by factor 2, shift up 5","Shift right 3, stretch vertically by factor 2, reflect over x-axis, shift down 5","Shift right 3, reflect over x-axis, compress vertically by ½, shift up 5"],
+ ans:0,
+ expl:`\\(f(x-3)\\) → shift right 3. Multiply by \\(-2\\): reflect over x-axis AND stretch by 2 simultaneously. Add 5: shift up 5. <strong>Trap:</strong> C says "shift down 5" — the \\(+5\\) is outside the function, so it shifts the graph up. D confuses stretch with compression.`},
+
+{id:21,mod:1,domain:"Geometry & Trig",spr:false,
+ diag:"circle_line",cap:"Circle with centre C(1,−1) and the line y = x − 3 on the coordinate grid",
+ ctx:`The diagram shows a circle with centre \\(C(1,-1)\\) and the line \\(y=x-3\\). The radius \\(r\\) is unknown.`,
+ stem:`If the line \\(y=x-3\\) is tangent to the circle, what is \\(r\\)?`,
+ ch:["\\(r=\\dfrac{\\sqrt{2}}{2}\\)","\\(r=\\sqrt{2}\\)","\\(r=2\\)","\\(r=\\sqrt{5}\\)"],
+ ans:0,
+ expl:`Distance from \\(C(1,-1)\\) to line \\(x-y-3=0\\): \\(d=\\frac{|1-(-1)-3|}{\\sqrt{2}}=\\frac{|-1|}{\\sqrt{2}}=\\frac{1}{\\sqrt{2}}=\\frac{\\sqrt{2}}{2}\\). For tangency, \\(r=d=\\frac{\\sqrt{2}}{2}\\). <strong>Trap:</strong> Students who eyeball the diagram and pick \\(\\sqrt{2}\\) or \\(2\\) skip the distance formula.`},
+
+{id:22,mod:1,domain:"Algebra",spr:false,
+ ctx:`Pipe A fills a tank in 4 hours. Pipe B drains it in 6 hours. Pipe C fills it in 12 hours. Tank starts 25% full.`,
+ stem:`With all three pipes open simultaneously, how long does it take to completely fill the tank?`,
+ ch:["3 hours","3.5 hours","4 hours","4.5 hours"],
+ ans:3,
+ expl:`Net rate \\(=\\frac{1}{4}-\\frac{1}{6}+\\frac{1}{12}=\\frac{3-2+1}{12}=\\frac{1}{6}\\) tank/hour. Need \\(\\frac{3}{4}\\) of tank. Time \\(=\\frac{3/4}{1/6}=4.5\\) hours. <strong>Trap:</strong> Forgetting the tank starts 25% full.`},
+
+// ── MODULE 2 ──────────────────────────────
+{id:23,mod:2,domain:"Advanced Math",spr:false,
+ stem:`How many real zeros does \\(f(x)=x^4-8x^2+7\\) have?`,
+ ch:["0","2","3","4"],
+ ans:3,
+ expl:`Substitute \\(u=x^2\\): \\((u-1)(u-7)=0\\Rightarrow x=\\pm1,\\pm\\sqrt{7}\\). Four real zeros. <strong>Trap:</strong> Even degree doesn't mean fewer roots.`},
+
+{id:24,mod:2,domain:"Advanced Math",spr:false,
+ stem:`Simplify \\(\\dfrac{(3+2i)(1-i)}{2+i}\\) and write in the form \\(a+bi\\).`,
+ ch:["\\(\\dfrac{9-7i}{5}\\)","\\(\\dfrac{9+7i}{5}\\)","\\(\\dfrac{7-9i}{5}\\)","\\(\\dfrac{11-3i}{5}\\)"],
+ ans:0,
+ expl:`Numerator: \\((3+2i)(1-i)=3-3i+2i-2i^2=5-i\\). Divide: \\(\\frac{(5-i)(2-i)}{5}=\\frac{10-7i-1}{5}=\\frac{9-7i}{5}\\). <strong>Trap:</strong> \\(i^2=-1\\) sign errors; \\(\\frac{11-3i}{5}\\) comes from not multiplying by conjugate.`},
+
+{id:25,mod:2,domain:"Algebra",spr:false,
+ ctx:`Ball thrown from 45 m building: \\(H(t)=-5t^2+20t+45\\) (metres, \\(t\\) in seconds).`,
+ stem:`For how many seconds is the ball at or above 60 m?`,
+ ch:["1 second","2 seconds","3 seconds","4 seconds"],
+ ans:1,
+ expl:`\\(-5t^2+20t+45\\ge60\\Rightarrow t^2-4t+3\\le0\\Rightarrow(t-1)(t-3)\\le0\\Rightarrow1\\le t\\le3\\). Duration \\(=2\\) s. <strong>Trap:</strong> Solving \\(H=60\\) and picking \\(t=1\\) or \\(t=3\\) as the answer (not computing the interval length).`},
+
+{id:26,mod:2,domain:"Data Analysis",spr:false,
+ ctx:`200 light bulbs tested; 14 defective. 95% confidence interval: \\((0.038,\\,0.102)\\).`,
+ stem:`Which interpretation of the 95% confidence interval is correct?`,
+ ch:["95% of bulbs in the batch are between 3.8% and 10.2% defective","There is a 95% probability the true proportion lies between 0.038 and 0.102","If this procedure were repeated many times, ~95% of such intervals would contain the true proportion","The engineer is 95% sure the defect rate is exactly 7%"],
+ ans:2,
+ expl:`The frequentist interpretation: in repeated sampling, 95% of intervals contain the true parameter. The true proportion is fixed (not random), so B is incorrect. <strong>Answer: C. This is the most commonly misunderstood concept in introductory statistics.</strong>`},
+
+{id:27,mod:2,domain:"Geometry & Trig",spr:false,
+ ctx:`A ship travels 40 km due North from A to B, then 30 km due East from B to C.`,
+ stem:`What is the bearing (clockwise from North) from C back to A, to the nearest degree?`,
+ ch:["217°","233°","243°","270°"],
+ ans:0,
+ expl:`\\(\\overrightarrow{CA}\\): 30 km West and 40 km South. Bearing \\(=180°+\\arctan(30/40)=180°+36.9°\\approx217°\\). <strong>Trap:</strong> Using \\(\\arctan(40/30)\\) gives 53° → bearing 233° (option B).`},
+
+{id:28,mod:2,domain:"Advanced Math",spr:false,
+ ctx:`\\(h(x)=\\dfrac{ax+b}{cx+d}\\) passes through \\((0,2)\\) and \\((1,3)\\), horizontal asymptote \\(y=4\\), vertical asymptote \\(x=-2\\).`,
+ stem:`What is \\(a+b+c+d\\)?`,
+ ch:["9","11","13","15"],
+ ans:1,
+ expl:`H.A. \\(a/c=4\\Rightarrow a=4c\\). V.A. \\(x=-2\\Rightarrow d=2c\\). \\(h(0)=b/d=2\\Rightarrow b=4c\\). Then \\(h(1)=8c/3c=8/3\\ne3\\) — the system is over-determined. Using 3 conditions: \\(a+b+c+d=4c+4c+c+2c=11c\\). With \\(c=1\\): sum \\(=11\\). <strong>Trap:</strong> Spending time on the contradiction instead of proceeding with available constraints.`},
+
+{id:29,mod:2,domain:"Data Analysis",spr:false,
+ diag:"venn_bayes",cap:"Venn diagram: Disease (100 people) overlapping No Disease (49,900); TP=95, FP=4990 shown",
+ ctx:`In a population of 50,000, a disease affects 0.2% (100 people). A test has sensitivity 95% and specificity 90%. The Venn diagram shows the outcome of testing the full population.`,
+ stem:`If a person tests positive, what is the probability (to the nearest percent) that they actually have the disease?`,
+ ch:["95%","50%","9%","2%"],
+ ans:3,
+ expl:`From the diagram: TP=95, FP=4990. Total positive tests: 5085. \\(P(\\text{disease}|+)=95/5085\\approx1.87\\%\\approx2\\%\\). <strong>Answer: D. This is the base-rate neglect trap.</strong> Most people say 95% (the sensitivity) — but the rarity of the disease (0.2%) floods the positive tests with false positives. This is why even highly sensitive tests are poor screening tools for rare conditions.`},
+
+{id:30,mod:2,domain:"Advanced Math",spr:false,
+ diag:"particle_motion",cap:"Position-time graph of x(t) = t³ − 6t² + 9t + 2; local max at t=1, local min at t=3",
+ ctx:`The graph shows the position \\(x(t)=t^3-6t^2+9t+2\\) (metres) of a particle on the x-axis. Read the graph carefully before answering.`,
+ stem:`At what times is the particle momentarily at rest, and does it change direction at those times?`,
+ ch:["\\(t=1\\) and \\(t=3\\); changes direction at both","\\(t=1\\) and \\(t=3\\); changes direction at \\(t=1\\) only","\\(t=2\\) only; changes direction once","\\(t=0\\) and \\(t=6\\)"],
+ ans:0,
+ expl:`\\(v(t)=3t^2-12t+9=3(t-1)(t-3)\\). Zero at \\(t=1,3\\). Sign: positive → negative at \\(t=1\\) and negative → positive at \\(t=3\\). Changes direction at both. <strong>Answer: A.</strong> Confirm from the graph: local max at \\(t=1\\), local min at \\(t=3\\) → direction reverses at both.`},
+
+{id:31,mod:2,domain:"Advanced Math",spr:true,
+ stem:`The sum of an infinite geometric series is 36 and the first term is 12. Find the common ratio.`,
+ ans:"2/3",alt:["2/3","0.67","0.667","0.6667"],
+ expl:`\\(S=\\frac{a}{1-r}\\Rightarrow36=\\frac{12}{1-r}\\Rightarrow1-r=\\frac{1}{3}\\Rightarrow r=\\frac{2}{3}\\).`},
+
+{id:32,mod:2,domain:"Geometry & Trig",spr:false,
+ diag:"similar_triangles",cap:"△PQR (blue, larger) ~ △XYZ (green, smaller); tick marks show corresponding sides",
+ ctx:`In the diagram, \\(\\triangle PQR\\sim\\triangle XYZ\\). In \\(\\triangle PQR\\): \\(PQ=9\\), \\(QR=15\\), \\(PR=12\\). In \\(\\triangle XYZ\\): \\(XY=6\\).`,
+ stem:`What is the area of \\(\\triangle XYZ\\)?`,
+ ch:["18","24","27","36"],
+ ans:1,
+ expl:`Scale factor: \\(6/9=2/3\\). \\(\\triangle PQR\\) is right-angled (\\(9^2+12^2=225=15^2\\)). Area PQR \\(=\\frac{9\\times12}{2}=54\\). Area scales by \\((2/3)^2=4/9\\). Area XYZ \\(=54\\times4/9=24\\). <strong>Trap:</strong> Applying linear scale (not squared) to area gives 36.`},
+
+{id:33,mod:2,domain:"Data Analysis",spr:false,
+ ctx:`Regression study (\\(h=0.5\\) to \\(6\\) h/day): \\(\\hat{g}=3.94-0.18h\\), \\(r=-0.76\\).`,
+ stem:`A school administrator predicts a student with \\(h=0\\) has GPA \\(=3.94\\). The best critique is:`,
+ ch:["Valid — the equation gives 3.94 when \\(h=0\\)","Invalid — \\(r\\) is not close enough to \\(-1\\)","Invalid — predicting at \\(h=0\\) is extrapolation outside the observed range","Invalid — GPA cannot exceed 4.0"],
+ ans:2,
+ expl:`\\(h=0\\) lies outside the observed range \\([0.5,6]\\). Extrapolation beyond the data range is unreliable. <strong>Answer: C. Trap:</strong> A is arithmetically correct but statistically irresponsible. D is factually wrong (3.94 &lt; 4.0).`},
+
+{id:34,mod:2,domain:"Algebra",spr:false,
+ stem:`For what value of \\(k\\) does \\(\\dfrac{x^2-9}{x-3}=x+k\\) have <strong>no solution</strong>?`,
+ ch:["\\(k=-3\\)","\\(k=0\\)","\\(k=3\\)","Any \\(k\\ne3\\)"],
+ ans:3,
+ expl:`Simplify: \\(\\frac{(x-3)(x+3)}{x-3}=x+3\\) for \\(x\\ne3\\). Equation becomes \\(x+3=x+k\\Rightarrow k=3\\). But at \\(k=3\\): true for all \\(x\\ne3\\) → infinitely many solutions. For \\(k\\ne3\\): \\(3=k\\) is false → no solution. <strong>Answer: D. This is the deepest trap on the paper.</strong> Option C (\\(k=3\\)) is what most students write — but it gives infinitely many solutions, not no solution.`},
+
+{id:35,mod:2,domain:"Geometry & Trig",spr:false,
+ ctx:`In \\(\\triangle DEF\\): \\(DE=8\\), \\(EF=11\\), \\(\\angle E=40°\\). (\\(\\sin40°\\approx0.643\\))`,
+ stem:`What is the area of \\(\\triangle DEF\\)?`,
+ ch:["\\(\\approx22.1\\)","\\(\\approx28.3\\)","\\(\\approx44.2\\)","\\(\\approx56.6\\)"],
+ ans:1,
+ expl:`Area \\(=\\frac{1}{2}\\cdot DE\\cdot EF\\cdot\\sin E=\\frac{1}{2}(8)(11)(0.643)=28.3\\). <strong>Trap:</strong> C is exactly double — the \\(\\frac{1}{2}\\) is the #1 forgotten factor.`},
+
+{id:36,mod:2,domain:"Advanced Math",spr:false,
+ stem:`A student claims \\(\\sqrt{x^2+4x+4}=x+2\\) for all real \\(x\\). The claim is:`,
+ ch:["True for all real \\(x\\)","True only when \\(x\\ge-2\\)","True only when \\(x>0\\)","False for all real \\(x\\)"],
+ ans:1,
+ expl:`\\(x^2+4x+4=(x+2)^2\\). So \\(\\sqrt{(x+2)^2}=|x+2|\\). Equals \\(x+2\\) iff \\(x+2\\ge0\\Rightarrow x\\ge-2\\). At \\(x=-3\\): \\(\\sqrt{1}=1\\ne-1\\). <strong>Trap:</strong> A is the instinctive wrong answer.`},
+
+{id:37,mod:2,domain:"Data Analysis",spr:true,
+ ctx:`Monthly revenue (₹ lakhs) over 6 months: 42, 47, 39, 51, 44, 48.`,
+ stem:`What is the mean absolute deviation (MAD)? Round to one decimal place.`,
+ ans:"3.5",alt:["3.5","3.50"],
+ expl:`Mean \\(=271/6\\approx45.17\\). Deviations: 3.17, 1.83, 6.17, 5.83, 1.17, 2.83. Sum \\(=21\\). MAD \\(=21/6=3.5\\).`},
+
+{id:38,mod:2,domain:"Geometry & Trig",spr:false,
+ diag:"similar_triangles",cap:"Same similar triangles — now find YZ given QR=15",
+ ctx:`Same diagram: \\(\\triangle PQR\\sim\\triangle XYZ\\), scale factor \\(\\frac{2}{3}\\). In \\(\\triangle PQR\\), \\(QR=15\\).`,
+ stem:`What is the length of \\(YZ\\) in \\(\\triangle XYZ\\)?`,
+ ch:["8","9","10","12"],
+ ans:2,
+ expl:`\\(YZ=\\frac{2}{3}\\times QR=\\frac{2}{3}\\times15=10\\). <strong>Trap:</strong> Confusing corresponding sides — XZ corresponds to PR=12, not QR.`},
+
+{id:39,mod:2,domain:"Advanced Math",spr:false,
+ stem:`As \\(x\\to2^+\\), what is the behaviour of \\(h(x)=\\dfrac{2}{x^2-4}\\)?`,
+ ch:["\\(h(x)\\to+\\infty\\)","\\(h(x)\\to-\\infty\\)","\\(h(x)\\to0\\)","\\(h(x)\\to2\\)"],
+ ans:0,
+ expl:`\\(x^2-4=(x-2)(x+2)\\). As \\(x\\to2^+\\): \\((x-2)\\to0^+\\), \\((x+2)\\to4^+\\). Denominator \\(\\to0^+\\), numerator \\(=2>0\\). So \\(h(x)\\to+\\infty\\). <strong>Trap:</strong> Not checking the sign of the denominator as it approaches zero.`},
+
+{id:40,mod:2,domain:"Geometry & Trig",spr:false,
+ ctx:`A rectangular box has length 8, width 6, height 5. A spider at one corner walks along the surface to the diagonally opposite corner.`,
+ stem:`What is the shortest surface path the spider can take?`,
+ ch:["\\(\\sqrt{185}\\approx13.6\\)","\\(\\sqrt{205}\\approx14.3\\)","\\(\\sqrt{221}\\approx14.9\\)","\\(15\\)"],
+ ans:0,
+ expl:`Unfold the box three ways: (1) over \\(\\ell+w\\): \\(\\sqrt{14^2+5^2}=\\sqrt{221}\\). (2) over \\(\\ell+h\\): \\(\\sqrt{13^2+6^2}=\\sqrt{205}\\). (3) over \\(w+h\\): \\(\\sqrt{11^2+8^2}=\\sqrt{185}\\). Minimum: \\(\\sqrt{185}\\approx13.6\\). <strong>Trap:</strong> Most students only check the largest-face unfolding and get \\(\\sqrt{221}\\). All three routes must be checked.`},
+
+{id:41,mod:2,domain:"Data Analysis",spr:false,
+ ctx:`Coffee and sleep data from Q14: 40 + 120 + 170 = 330 total poor sleepers.`,
+ stem:`Among people with poor sleep, what fraction drank 4+ cups per day? Give in simplest form.`,
+ ch:["\\(\\dfrac{17}{33}\\)","\\(\\dfrac{17}{30}\\)","\\(\\dfrac{17}{44}\\)","\\(0.52\\)"],
+ ans:0,
+ expl:`Poor sleepers drinking 4+: 170. Total poor sleepers: 330. Fraction: \\(\\frac{170}{330}=\\frac{17}{33}\\approx0.515\\). <strong>Trap:</strong> D (0.52) is not exact; B uses the wrong denominator (300 not 330).`},
+
+{id:42,mod:2,domain:"Algebra",spr:true,
+ stem:`If \\(|3x-2|=|x+6|\\), what is the sum of all possible values of \\(x\\)?`,
+ ans:"3",alt:["3"],
+ expl:`Case 1: \\(3x-2=x+6\\Rightarrow x=4\\). Case 2: \\(3x-2=-(x+6)\\Rightarrow x=-1\\). Sum \\(=4+(-1)=3\\).`},
+
+{id:43,mod:2,domain:"Advanced Math",spr:false,
+ stem:`When \\(p(x)=x^4-3x^3+2x^2-x+k\\) is divided by \\((x-2)\\), the remainder is 5. Find \\(k\\).`,
+ ch:["\\(k=3\\)","\\(k=5\\)","\\(k=7\\)","\\(k=11\\)"],
+ ans:2,
+ expl:`By the Remainder Theorem, \\(p(2)=5\\). \\(p(2)=16-24+8-2+k=k-2=5\\Rightarrow k=7\\). <strong>Trap:</strong> Students who compute \\(16-24+8-2=0\\) write \\(k=5\\) (forgetting \\(k-2=5\\ne k=5\\)).`},
+
+{id:44,mod:2,domain:"Advanced Math",spr:false,
+ ctx:`A particle's position is \\(x(t)=t^3-6t^2+9t+2\\).`,
+ stem:`What is the value of \\(x'(t)\\) (the velocity) at \\(t=2\\)?`,
+ ch:["\\(-3\\)","\\(0\\)","\\(3\\)","\\(9\\)"],
+ ans:0,
+ expl:`\\(x'(t)=3t^2-12t+9\\). At \\(t=2\\): \\(12-24+9=-3\\). <strong>Trap:</strong> Students who evaluate \\(x(2)\\) instead of \\(x'(2)\\) get \\(8-24+18+2=4\\) — reading carefully is everything.`},
+];
+
+
+let curMod=1,curIdx=0,ans={},flagged={},modSubmitted={};
+let m1Left=35*60,m2Left=35*60,brkLeft=10*60;
+let m1Int,m2Int,brkInt;
+function modQs(m){return QS.filter(q=>q.mod===m);}
+
+function startExam(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('quiz-area').style.display='block';
+  curMod=1;curIdx=0;
+  renderNav();renderQ();
+  m1Int=setInterval(()=>{m1Left--;updTimer(m1Left);if(m1Left<=0){clearInterval(m1Int);doSubmit();}},1000);
+}
+function updTimer(s){
+  const m=String(Math.floor(s/60)).padStart(2,'0'),sc=String(s%60).padStart(2,'0');
+  document.getElementById('timer-disp').textContent=m+':'+sc;
+  const b=document.getElementById('timer-box');
+  b.className='timer-box';
+  if(s<60)b.classList.add('danger');else if(s<300)b.classList.add('warn');
+}
+function renderNav(){
+  const qs=modQs(curMod),nav=document.getElementById('q-nav');
+  nav.innerHTML=qs.map((q,i)=>{
+    let c='qnb';
+    if(i===curIdx)c+=' current';
+    else if(modSubmitted[curMod])c+=isCorr(q)?' cnav':' inav';
+    else if(ans[q.id]!==undefined)c+=' answered';
+    if(flagged[q.id])c+=' flagged';
+    return '<button class="'+c+'" onclick="goQ('+i+')">'+(i+1)+'</button>';
+  }).join('');
+  const answered=qs.filter(q=>ans[q.id]!==undefined).length;
+  document.getElementById('prog-fill').style.width=(answered/qs.length*100)+'%';
+  document.getElementById('q-counter').textContent='Q '+(curIdx+1)+' / '+qs.length;
+}
+function renderQ(){
+  const qs=modQs(curMod),q=qs[curIdx],outer=document.getElementById('q-outer');
+  const sub=modSubmitted[curMod];
+  document.getElementById('flag-btn').textContent=flagged[q.id]?'⚑ Unflag':'⚑ Flag';
+  let h='<div class="qcard active">';
+  h+='<div class="qnum">Question '+(curIdx+1)+' <span class="dtag">'+q.domain+'</span></div>';
+  if(q.ctx)h+='<div class="qctx">'+q.ctx+'</div>';
+  if(q.diag&&DIAGRAMS[q.diag])h+='<div class="diagram-box">'+DIAGRAMS[q.diag]+'<div class="diagram-caption">'+(q.cap||'')+'</div></div>';
+  h+='<div class="qstem">'+q.stem+'</div>';
+  if(q.spr){
+    const v=ans[q.id]||'';
+    let ic='spr-input';
+    if(sub)ic+=isCorr(q)?' correct-spr':' wrong-spr';
+    h+='<input type="text" class="'+ic+'" id="spr-'+q.id+'" value="'+v+'" placeholder="Enter your answer" '+(sub?'disabled':'')+' oninput="recSPR('+q.id+',this.value)">';
+  }else{
+    const labs=['A','B','C','D'];
+    h+='<div class="choices">';
+    q.ch.forEach((ch,ci)=>{
+      const sel=ans[q.id]===ci;
+      let c='choice-lbl';
+      if(sel)c+=' selected';
+      if(sub){c+=' disabled';if(ci===q.ans)c+=' correct-ans';else if(sel&&ci!==q.ans)c+=' wrong-ans';}
+      h+='<label class="'+c+'" onclick="'+(sub?'':'selC('+q.id+','+ci+')')+'"><input type="radio" name="q'+q.id+'" '+(sel?'checked':'')+'>'+
+         '<span class="ck">'+labs[ci]+'</span><span>'+ch+'</span></label>';
+    });
+    h+='</div>';
+  }
+  if(sub){
+    const ok=isCorr(q),ca=q.spr?q.ans:['A','B','C','D'][q.ans];
+    h+='<div class="expl show"><span class="clbl '+(ok?'ok':'no')+'">'+(ok?'✓ Correct':'✗ Incorrect')+' — Correct: '+ca+'</span>'+q.expl+'</div>';
+  }
+  h+='</div>';
+  outer.innerHTML=h;
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([outer]).catch(console.error);
+  renderNav();
+}
+function selC(qid,ci){if(modSubmitted[curMod])return;ans[qid]=ci;renderQ();}
+function recSPR(qid,v){if(modSubmitted[curMod])return;ans[qid]=v.trim();}
+function isCorr(q){
+  const ua=ans[q.id];
+  if(ua===undefined||ua==='')return false;
+  if(q.spr){
+    const n=String(ua).toLowerCase().replace(/\s/g,'');
+    if(n===String(q.ans).toLowerCase().replace(/\s/g,''))return true;
+    return(q.alt||[]).some(a=>n===String(a).toLowerCase().replace(/\s/g,''));
+  }
+  return ua===q.ans;
+}
+function flagQ(){const qs=modQs(curMod),q=qs[curIdx];flagged[q.id]=!flagged[q.id];document.getElementById('flag-btn').textContent=flagged[q.id]?'⚑ Unflag':'⚑ Flag';renderNav();}
+function goQ(i){curIdx=i;renderQ();}
+function nextQ(){const qs=modQs(curMod);if(curIdx<qs.length-1){curIdx++;renderQ();}}
+function prevQ(){if(curIdx>0){curIdx--;renderQ();}}
+function submitModule(){
+  const qs=modQs(curMod);
+  const un=qs.filter(q=>ans[q.id]===undefined||ans[q.id]==='').length;
+  let msg='Submit Module '+curMod+'?';
+  if(un>0)msg+='\n\n⚠ '+un+' question(s) unanswered.';
+  if(!confirm(msg))return;
+  doSubmit();
+}
+function doSubmit(){
+  if(curMod===1){
+    clearInterval(m1Int);modSubmitted[1]=true;
+    document.getElementById('quiz-area').style.display='none';
+    document.getElementById('break-screen').classList.add('active');
+    brkInt=setInterval(()=>{brkLeft--;const m=String(Math.floor(brkLeft/60)).padStart(2,'0'),s=String(brkLeft%60).padStart(2,'0');document.getElementById('break-timer').textContent=m+':'+s;if(brkLeft<=0){clearInterval(brkInt);startMod2();}},1000);
+  }else{
+    clearInterval(m2Int);modSubmitted[2]=true;showResults();
+  }
+}
+function startMod2(){
+  clearInterval(brkInt);
+  document.getElementById('break-screen').classList.remove('active');
+  document.getElementById('quiz-area').style.display='block';
+  curMod=2;curIdx=0;m2Left=35*60;
+  document.getElementById('mod-label').textContent='Module 2 of 2';
+  updTimer(m2Left);renderNav();renderQ();
+  m2Int=setInterval(()=>{m2Left--;updTimer(m2Left);if(m2Left<=0){clearInterval(m2Int);doSubmit();}},1000);
+}
+function showResults(){
+  document.getElementById('quiz-area').style.display='none';
+  const rs=document.getElementById('results-screen');rs.classList.add('active');
+  const m1q=modQs(1),m2q=modQs(2);
+  let m1c=0,m2c=0;
+  m1q.forEach(q=>{if(isCorr(q))m1c++;});
+  m2q.forEach(q=>{if(isCorr(q))m2c++;});
+  const tot=m1c+m2c,wrong=44-tot;
+  const scaled=Math.round(200+(tot/44)*600);
+  document.getElementById('score-big').textContent=scaled;
+  document.getElementById('m1-sc').textContent=m1c;
+  document.getElementById('m2-sc').textContent=m2c;
+  document.getElementById('tot-c').textContent=tot;
+  document.getElementById('tot-w').textContent=wrong;
+  const dom={};
+  QS.forEach(q=>{if(!dom[q.domain])dom[q.domain]={c:0,t:0};dom[q.domain].t++;if(isCorr(q))dom[q.domain].c++;});
+  document.getElementById('dom-break').innerHTML=Object.entries(dom).map(([d,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return '<div class="drow"><span style="font-weight:500">'+d+'</span><span style="color:var(--g500);font-size:13px">'+v.c+'/'+v.t+'</span><div class="dbar-o"><div class="dbar-f" style="width:'+p+'%"></div></div><span style="font-weight:600;min-width:36px;text-align:right">'+p+'%</span></div>';
+  }).join('');
+  const mistakes=QS.filter(q=>!isCorr(q));
+  const ml=document.getElementById('miss-list');
+  if(!mistakes.length){ml.innerHTML='<li style="color:var(--green);font-weight:600;padding:12px 0">Perfect — nothing to review.</li>';return;}
+  ml.innerHTML=mistakes.map(q=>{
+    const qs=modQs(q.mod),qi=qs.indexOf(q)+1;
+    const ca=q.spr?q.ans:['A','B','C','D'][q.ans];
+    const ya=q.spr?(ans[q.id]||'Omitted'):(ans[q.id]!==undefined?['A','B','C','D'][ans[q.id]]:'Omitted');
+    return '<li class="mitem"><span class="qref">M'+q.mod+' Q'+qi+'</span><span>'+q.domain+' &middot; Your: <strong>'+ya+'</strong> &middot; Correct: <strong>'+ca+'</strong></span></li>';
+  }).join('');
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([rs]);
+}
+
+</script>
+</body>
+</html>

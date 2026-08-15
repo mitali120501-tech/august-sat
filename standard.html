@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SAT Math — Standard Practice Paper | SitThruSAT</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<script>
+window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre']}};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<style>
+:root{
+  --k:#0a0a0a;--g7:#3a3a3a;--g5:#6b6b6b;--g3:#c8c8c8;--g1:#f5f5f5;
+  --w:#fff;--red:#b91c1c;--grn:#15803d;--blu:#1e40af;--bd:#e5e7eb;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#fff;color:var(--k);font-size:15px;line-height:1.65;}
+
+/* COVER */
+#cover{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:64px 24px;}
+.logo-line{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g5);margin-bottom:48px;}
+.cover-h{font-family:'Source Serif 4',serif;font-size:clamp(36px,5.5vw,58px);font-weight:300;line-height:1.1;text-align:center;max-width:640px;margin-bottom:16px;}
+.cover-h em{font-style:italic;}
+.cover-sub{font-size:13.5px;color:var(--g5);text-align:center;margin-bottom:52px;max-width:480px;line-height:1.7;}
+.meta-row{display:flex;gap:48px;margin-bottom:52px;flex-wrap:wrap;justify-content:center;}
+.meta-item .lbl{font-size:10px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--g5);display:block;margin-bottom:3px;}
+.meta-item .val{font-family:'Source Serif 4',serif;font-size:30px;font-weight:300;}
+.divider{width:32px;height:1px;background:var(--k);margin:0 auto 52px;}
+.info-box{max-width:560px;width:100%;background:var(--g1);border-left:2px solid var(--k);padding:20px 24px;margin-bottom:52px;font-size:13px;color:var(--g7);line-height:1.85;}
+.info-box li{margin-left:18px;margin-bottom:3px;}
+.btn-start{background:var(--k);color:#fff;border:none;padding:14px 48px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;letter-spacing:.1em;cursor:pointer;border-radius:2px;transition:opacity .15s;}
+.btn-start:hover{opacity:.82;}
+
+/* QUIZ */
+#quiz{display:none;}
+.topbar{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--bd);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.mod-tag{font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--g5);}
+.timer{font-size:13px;font-weight:600;background:var(--g1);padding:5px 13px;border-radius:2px;border:1px solid var(--bd);min-width:80px;text-align:center;}
+.timer.warn{color:#b45309;background:#fefce8;border-color:#fde047;}
+.timer.danger{color:var(--red);background:#fef2f2;border-color:#fca5a5;}
+.progress{height:3px;background:var(--g1);}
+.progress-fill{height:3px;background:var(--k);transition:width .3s;}
+.nav-strip{display:flex;flex-wrap:wrap;gap:5px;padding:9px 24px;border-bottom:1px solid var(--bd);background:#fff;}
+.nb{width:28px;height:28px;border:1px solid var(--bd);background:#fff;border-radius:2px;font-size:11px;font-weight:600;cursor:pointer;color:var(--g5);}
+.nb.ans{background:var(--g1);border-color:var(--g7);}
+.nb.cur{background:var(--k);color:#fff;border-color:var(--k);}
+.nb.flag{border-color:#d97706;color:#d97706;}
+.nb.ok{background:#dcfce7;border-color:var(--grn);color:var(--grn);}
+.nb.wrong{background:#fee2e2;border-color:var(--red);color:var(--red);}
+
+.q-wrap{max-width:880px;margin:0 auto;padding:32px 24px 100px;}
+.qcard{display:none;}
+.qcard.on{display:block;animation:fa .18s ease;}
+@keyframes fa{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+
+.qmeta{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--g5);margin-bottom:7px;display:flex;align-items:center;gap:8px;}
+.domain-tag{background:var(--g1);padding:1px 7px;border-radius:2px;font-size:9px;color:var(--g5);}
+.ctx{background:var(--g1);border-left:2px solid var(--g3);padding:14px 18px;margin-bottom:16px;font-family:'Source Serif 4',serif;font-size:14px;line-height:1.78;color:var(--g7);border-radius:0 2px 2px 0;}
+.stem{font-family:'Source Serif 4',serif;font-size:16px;line-height:1.72;margin-bottom:20px;}
+.diag-box{border:1px solid var(--bd);border-radius:2px;padding:14px;margin:10px 0 16px;display:flex;flex-direction:column;align-items:center;gap:6px;background:#fafafa;}
+.diag-box svg{max-width:100%;height:auto;}
+.diag-cap{font-size:10.5px;color:var(--g5);text-align:center;font-style:italic;}
+.choices{display:flex;flex-direction:column;gap:8px;}
+.ch{display:flex;align-items:flex-start;gap:13px;padding:12px 16px;border:1.5px solid var(--bd);border-radius:2px;cursor:pointer;font-size:14px;line-height:1.58;background:#fff;transition:border-color .1s;}
+.ch:hover{border-color:var(--g7);}
+.ch.sel{border-color:var(--k);background:#f9f9f9;font-weight:500;}
+.ch.ok{border-color:var(--grn);background:#f0fdf4;color:var(--grn);}
+.ch.bad{border-color:var(--red);background:#fef2f2;color:var(--red);text-decoration:line-through;}
+.ch.dis{cursor:default;}
+.ch-key{font-weight:700;font-size:12px;color:var(--g5);min-width:18px;margin-top:1px;}
+.ch.sel .ch-key{color:var(--k);}
+.spr{border:1.5px solid var(--bd);padding:11px 15px;font-size:15px;font-family:'Inter',sans-serif;border-radius:2px;width:200px;outline:none;}
+.spr:focus{border-color:var(--k);}
+.spr.ok{border-color:var(--grn);background:#f0fdf4;}
+.spr.bad{border-color:var(--red);background:#fef2f2;}
+.expl{display:none;margin-top:16px;padding:14px 18px;background:#f9f9f9;border-left:2px solid var(--k);font-size:13px;line-height:1.78;color:var(--g7);border-radius:0 2px 2px 0;}
+.expl.show{display:block;}
+.expl-hd{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:block;}
+.expl-hd.ok{color:var(--grn);}
+.expl-hd.bad{color:var(--red);}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:13px;}
+table.t th{background:var(--k);color:#fff;padding:7px 11px;font-size:11px;text-align:left;}
+table.t td{padding:7px 11px;border-bottom:1px solid var(--bd);}
+table.t tr:nth-child(even) td{background:var(--g1);}
+
+/* CONTROLS */
+.ctrl{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;z-index:99;}
+.btn{padding:9px 20px;font-family:'Inter',sans-serif;font-size:12px;font-weight:600;border-radius:2px;cursor:pointer;border:1.5px solid var(--bd);background:#fff;color:var(--g7);transition:all .12s;letter-spacing:.04em;}
+.btn:hover{border-color:var(--g7);color:var(--k);}
+.btn-p{background:var(--k);color:#fff;border-color:var(--k);}
+.btn-p:hover{background:#222;}
+.btn-sub{background:var(--blu);color:#fff;border-color:var(--blu);}
+.btn-f{color:#d97706;border-color:#d97706;background:#fff;}
+
+/* BREAK */
+#brk{display:none;min-height:100vh;flex-direction:column;align-items:center;justify-content:center;background:#fff;padding:60px 24px;text-align:center;}
+#brk.on{display:flex;}
+.brk-h{font-family:'Source Serif 4',serif;font-size:44px;font-weight:300;margin-bottom:8px;}
+.brk-t{font-family:'Source Serif 4',serif;font-size:76px;font-weight:300;letter-spacing:-2px;margin:24px 0;}
+
+/* RESULTS */
+#res{display:none;min-height:100vh;background:#fff;padding:60px 24px;}
+#res.on{display:block;}
+.res-inner{max-width:680px;margin:0 auto;}
+.res-h{font-family:'Source Serif 4',serif;font-size:44px;font-weight:300;margin-bottom:6px;}
+.score-row{display:flex;align-items:baseline;gap:10px;margin:24px 0 40px;}
+.score-n{font-family:'Source Serif 4',serif;font-size:88px;font-weight:300;line-height:1;}
+.score-d{font-size:20px;color:var(--g5);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:40px;}
+.sc{background:var(--g1);border:1px solid var(--bd);padding:16px;border-radius:2px;}
+.sc .sl{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--g5);margin-bottom:4px;}
+.sc .sv{font-family:'Source Serif 4',serif;font-size:34px;font-weight:300;}
+.sec{margin-bottom:40px;}
+.sec h3{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--g5);margin-bottom:12px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+.dr{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--g1);font-size:13px;}
+.bar-o{width:130px;height:4px;background:var(--g1);border-radius:2px;flex-shrink:0;}
+.bar-f{height:4px;background:var(--k);border-radius:2px;}
+.ml{list-style:none;}
+.mi{display:flex;gap:10px;padding:9px 0;border-bottom:1px solid var(--g1);font-size:13px;color:var(--g7);}
+.mi .qr{font-weight:700;color:var(--red);min-width:54px;}
+.res-foot{text-align:center;padding-top:24px;border-top:1px solid var(--bd);}
+
+/* FOOTER copyright */
+.foot{font-size:11px;color:var(--g5);text-align:center;padding:20px 0 8px;letter-spacing:.04em;}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div id="cover">
+  <h1 class="cover-h">SAT Math<br><em>Standard Predictive Paper</em></h1>
+  <p class="cover-sub">if this test goes proper then gmat ques?</p>
+  <div class="meta-row">
+    <div class="meta-item"><span class="lbl">Questions</span><span class="val">44</span></div>
+    <div class="meta-item"><span class="lbl">Time</span><span class="val">70m</span></div>
+    <div class="meta-item"><span class="lbl">Modules</span><span class="val">2</span></div>
+  </div>
+  <div class="divider"></div>
+  <div class="info-box">
+    <ul>
+      <li>Module 1 — 22 questions · 35 minutes · Calc permitted</li>
+      <li>Module 2 — 22 questions · 35 minutes · 10-minute break between modules</li>
+      <li>Answers and explanations unlock only after you submit each module</li>
+      <li>SPR questions require a typed numeric answer · No guessing penalty</li>
+      <li>Flag any question and return before submitting</li>
+    </ul>
+  </div>
+  <button class="btn-start" onclick="startExam()">Start Module 1</button>
+  <div class="foot">© Mitali</div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="topbar">
+    <div>
+      <div class="mod-tag" id="mod-tag">Module 1 of 2</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;">
+      <span style="font-size:11px;color:var(--g5);" id="qc">Q 1 / 22</span>
+      <div class="timer" id="timer">35:00</div>
+    </div>
+  </div>
+  <div class="progress"><div class="progress-fill" id="prog" style="width:0%"></div></div>
+  <div class="nav-strip" id="nav"></div>
+  <div class="q-wrap" id="qwrap"></div>
+  <div class="ctrl">
+    <button class="btn" onclick="prevQ()">← Prev</button>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-f" id="flagbtn" onclick="flagQ()">⚑ Flag</button>
+      <button class="btn btn-sub" onclick="submitMod()">Submit Module</button>
+    </div>
+    <button class="btn btn-p" onclick="nextQ()">Next →</button>
+  </div>
+</div>
+
+<!-- BREAK -->
+<div id="brk">
+  <div class="logo-line">Module 1 Complete</div>
+  <h2 class="brk-h">Break</h2>
+  <p style="color:var(--g5);font-size:13.5px;margin-bottom:4px;">Module 2 starts automatically when the timer ends.</p>
+  <div class="brk-t" id="brktimer">10:00</div>
+  <button class="btn-start" onclick="startMod2()">Start Module 2 Early</button>
+  <div class="foot">© Mitali</div>
+</div>
+
+<!-- RESULTS -->
+<div id="res">
+  <div class="res-inner">
+    <div class="logo-line" style="margin-bottom:14px;">Results</div>
+    <h2 class="res-h">Your Score</h2>
+    <p style="color:var(--g5);font-size:13px;">44 questions · Both modules</p>
+    <div class="score-row">
+      <div class="score-n" id="scorebig">—</div>
+      <div class="score-d">/ 800</div>
+    </div>
+    <div class="grid2">
+      <div class="sc"><div class="sl">Module 1</div><div class="sv" id="m1s">—</div><div style="font-size:11px;color:var(--g5);margin-top:2px;">/ 22</div></div>
+      <div class="sc"><div class="sl">Module 2</div><div class="sv" id="m2s">—</div><div style="font-size:11px;color:var(--g5);margin-top:2px;">/ 22</div></div>
+      <div class="sc"><div class="sl">Correct</div><div class="sv" id="tc">—</div></div>
+      <div class="sc"><div class="sl">Incorrect / Omitted</div><div class="sv" id="tw">—</div></div>
+    </div>
+    <div class="sec"><h3>Domain Breakdown</h3><div id="dombrk"></div></div>
+    <div class="sec"><h3>Review</h3><ul class="ml" id="misslist"></ul></div>
+    <div class="res-foot">
+      <button class="btn-start" onclick="location.reload()">Retake</button>
+    </div>
+  </div>
+  <div class="foot">© Mitali</div>
+</div>
+
+<script>
+// ── DIAGRAMS ───────────────────────────────────────────────────────
+const D = {
+
+// Q5: Coordinate plane with two points
+two_points:`<svg viewBox="0 0 280 220" width="280" height="220" xmlns="http://www.w3.org/2000/svg">
+<defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e5e7eb;stroke-width:1}.dt{font-family:serif;font-size:12px;fill:#0a0a0a}</style></defs>
+<g transform="translate(140,110)">
+<line class="gl" x1="-120" y1="-100" x2="-120" y2="100"/><line class="gl" x1="-80" y1="-100" x2="-80" y2="100"/>
+<line class="gl" x1="-40" y1="-100" x2="-40" y2="100"/><line class="gl" x1="0" y1="-100" x2="0" y2="100"/>
+<line class="gl" x1="40" y1="-100" x2="40" y2="100"/><line class="gl" x1="80" y1="-100" x2="80" y2="100"/>
+<line class="gl" x1="120" y1="-100" x2="120" y2="100"/>
+<line class="gl" x1="-120" y1="-80" x2="120" y2="-80"/><line class="gl" x1="-120" y1="-40" x2="120" y2="-40"/>
+<line class="gl" x1="-120" y1="0" x2="120" y2="0"/><line class="gl" x1="-120" y1="40" x2="120" y2="40"/>
+<line class="gl" x1="-120" y1="80" x2="120" y2="80"/>
+<line class="ax" x1="-125" y1="0" x2="128" y2="0"/><line class="ax" x1="0" y1="-105" x2="0" y2="108"/>
+<text class="dt" x="130" y="4">x</text><text class="dt" x="3" y="-107">y</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="-44" y="13">-1</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="36" y="13">1</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="4" y="-78">2</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="4" y="83">-2</text>
+<!-- Point A at (-2, 3): x=-80, y=-3*40=-120... let's use 30px/unit -->
+<!-- P(-2,1): x=-60,y=-30; Q(4,-2): x=120,y=60 -->
+<circle cx="-60" cy="-30" r="5" fill="#1e40af"/>
+<circle cx="120" cy="60" r="5" fill="#1e40af"/>
+<line x1="-60" y1="-30" x2="120" y2="60" stroke="#1e40af" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text class="dt" x="-78" y="-36">P(&#x2212;2, 1)</text>
+<text class="dt" x="124" y="56">Q(4, &#x2212;2)</text>
+</g></svg>`,
+
+// Q18: Box plots
+box_plots:`<svg viewBox="0 0 400 155" width="400" height="155" xmlns="http://www.w3.org/2000/svg">
+<defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.b1{fill:rgba(29,61,143,0.12);stroke:#1e40af;stroke-width:1.8}.b2{fill:rgba(21,128,61,0.12);stroke:#15803d;stroke-width:1.8}.wh{stroke:#0a0a0a;stroke-width:1.8;fill:none}.med{stroke:#b91c1c;stroke-width:2.5}.tl{font-family:sans-serif;font-size:10px;fill:#3a3a3a}</style></defs>
+<g transform="translate(0,8)">
+<line class="ax" x1="50" y1="120" x2="358" y2="120"/>
+<line class="ax" x1="50" y1="115" x2="50" y2="125"/><text class="tl" x="43" y="136">10</text>
+<line class="ax" x1="100" y1="115" x2="100" y2="125"/><text class="tl" x="92" y="136">20</text>
+<line class="ax" x1="150" y1="115" x2="150" y2="125"/><text class="tl" x="142" y="136">30</text>
+<line class="ax" x1="200" y1="115" x2="200" y2="125"/><text class="tl" x="192" y="136">40</text>
+<line class="ax" x1="250" y1="115" x2="250" y2="125"/><text class="tl" x="242" y="136">50</text>
+<line class="ax" x1="300" y1="115" x2="300" y2="125"/><text class="tl" x="292" y="136">60</text>
+<line class="ax" x1="350" y1="115" x2="350" y2="125"/><text class="tl" x="342" y="136">70</text>
+<!-- Group A: Min=14,Q1=22,Med=35,Q3=48,Max=62 → offset: 50+(v-10)*5 -->
+<!-- 14→70, 22→110, 35→175, 48→240, 62→310 -->
+<text style="font-family:sans-serif;font-size:11px;font-weight:700;fill:#1e40af" x="8" y="36">A</text>
+<line class="wh" x1="70" y1="27" x2="110" y2="27"/><line class="wh" x1="70" y1="21" x2="70" y2="33"/>
+<rect class="b1" x="110" y="15" width="130" height="24"/>
+<line class="med" x1="175" y1="15" x2="175" y2="39"/>
+<line class="wh" x1="240" y1="27" x2="310" y2="27"/><line class="wh" x1="310" y1="21" x2="310" y2="33"/>
+<text class="tl" x="64" y="10">14</text><text class="tl" x="104" y="10">22</text><text class="tl" x="169" y="10">35</text><text class="tl" x="234" y="10">48</text><text class="tl" x="304" y="10">62</text>
+<!-- Group B: Min=18,Q1=28,Med=38,Q3=52,Max=66 → 18→90,28→140,38→190,52→260,66→330 -->
+<text style="font-family:sans-serif;font-size:11px;font-weight:700;fill:#15803d" x="8" y="93">B</text>
+<line class="wh" x1="90" y1="83" x2="140" y2="83"/><line class="wh" x1="90" y1="77" x2="90" y2="89"/>
+<rect class="b2" x="140" y="71" width="120" height="24"/>
+<line class="med" x1="190" y1="71" x2="190" y2="95"/>
+<line class="wh" x1="260" y1="83" x2="330" y2="83"/><line class="wh" x1="330" y1="77" x2="330" y2="89"/>
+<text class="tl" x="84" y="65">18</text><text class="tl" x="134" y="65">28</text><text class="tl" x="184" y="65">38</text><text class="tl" x="254" y="65">52</text><text class="tl" x="324" y="65">66</text>
+</g></svg>`,
+
+// Q22: Scatter plot with line of best fit
+scatter_lbf:`<svg viewBox="0 0 320 230" width="320" height="230" xmlns="http://www.w3.org/2000/svg">
+<defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e5e7eb;stroke-width:1}.pt{fill:#1e40af;opacity:.85}.tl{font-family:sans-serif;font-size:10px;fill:#3a3a3a}.lbf{stroke:#b91c1c;stroke-width:2;stroke-dasharray:5,3}</style></defs>
+<g transform="translate(48,12)">
+<line class="gl" x1="0" y1="0" x2="0" y2="180"/><line class="gl" x1="45" y1="0" x2="45" y2="180"/>
+<line class="gl" x1="90" y1="0" x2="90" y2="180"/><line class="gl" x1="135" y1="0" x2="135" y2="180"/>
+<line class="gl" x1="180" y1="0" x2="180" y2="180"/><line class="gl" x1="225" y1="0" x2="225" y2="180"/>
+<line class="gl" x1="0" y1="36" x2="225" y2="36"/><line class="gl" x1="0" y1="72" x2="225" y2="72"/>
+<line class="gl" x1="0" y1="108" x2="225" y2="108"/><line class="gl" x1="0" y1="144" x2="225" y2="144"/>
+<line class="gl" x1="0" y1="180" x2="225" y2="180"/>
+<line class="ax" x1="0" y1="180" x2="232" y2="180"/>
+<line class="ax" x1="0" y1="0" x2="0" y2="188"/>
+<text class="tl" x="-5" y="195">0</text>
+<text class="tl" x="40" y="195">2</text><text class="tl" x="85" y="195">4</text>
+<text class="tl" x="130" y="195">6</text><text class="tl" x="175" y="195">8</text><text class="tl" x="218" y="195">10</text>
+<text class="tl" x="-28" y="184">20</text><text class="tl" x="-28" y="148">30</text>
+<text class="tl" x="-28" y="112">40</text><text class="tl" x="-28" y="76">50</text>
+<text class="tl" x="-28" y="40">60</text><text class="tl" x="-28" y="4">70</text>
+<!-- Points: (hrs study, test score) rough distribution -->
+<!-- Score = 22 + 4.8h, scaled: x=h*22.5, y=180-(score-20)*3.6 -->
+<circle class="pt" cx="22" cy="162" r="5"/>
+<circle class="pt" cx="45" cy="148" r="5"/>
+<circle class="pt" cx="45" cy="140" r="5"/>
+<circle class="pt" cx="67" cy="133" r="5"/>
+<circle class="pt" cx="90" cy="120" r="5"/>
+<circle class="pt" cx="90" cy="112" r="5"/>
+<circle class="pt" cx="112" cy="103" r="5"/>
+<circle class="pt" cx="112" cy="95" r="5"/>
+<circle class="pt" cx="135" cy="87" r="5"/>
+<circle class="pt" cx="157" cy="74" r="5"/>
+<circle class="pt" cx="157" cy="66" r="5"/>
+<circle class="pt" cx="180" cy="55" r="5"/>
+<circle class="pt" cx="202" cy="42" r="5"/>
+<!-- Line of best fit: at h=0 → 22 points → y=180-(22-20)*3.6=172.8; at h=10 → 70 → y=180-180=0 -->
+<line class="lbf" x1="0" y1="173" x2="225" y2="3"/>
+<text style="font-family:sans-serif;font-size:10px;fill:#b91c1c" x="130" y="20">line of best fit</text>
+<text style="font-family:sans-serif;font-size:11px;font-weight:600;fill:#0a0a0a" x="50" y="216">Study hours per week</text>
+<text style="font-family:sans-serif;font-size:11px;font-weight:600;fill:#0a0a0a" transform="rotate(-90)" x="-130" y="-32">Test score</text>
+</g></svg>`,
+
+// Q32: Right triangle with sides
+rt_triangle:`<svg viewBox="0 0 260 200" width="260" height="200" xmlns="http://www.w3.org/2000/svg">
+<defs><style>.dl{stroke:#0a0a0a;stroke-width:1.8;fill:none}.dt{font-family:serif;font-size:13px;fill:#0a0a0a}.dbl{font-family:serif;font-size:13px;fill:#1e40af}</style></defs>
+<polygon points="40,170 40,40 220,170" fill="rgba(230,241,251,0.45)"/>
+<line class="dl" x1="40" y1="170" x2="40" y2="40"/>
+<line class="dl" x1="40" y1="170" x2="220" y2="170"/>
+<line class="dl" x1="40" y1="40" x2="220" y2="170"/>
+<polyline fill="none" stroke="#0a0a0a" stroke-width="1.5" points="52,170 52,158 40,158"/>
+<text class="dt" x="24" y="36">A</text>
+<text class="dt" x="24" y="176">B</text>
+<text class="dt" x="223" y="176">C</text>
+<text class="dt" x="18" y="110">6</text>
+<text class="dt" x="125" y="184">8</text>
+<text class="dbl" x="138" y="96">?</text>
+<path d="M40,128 A18,18 0 0,1 55,139" fill="none" stroke="#1e40af" stroke-width="1.2"/>
+<text style="font-family:serif;font-size:11px;fill:#1e40af" x="56" y="138">θ</text>
+</svg>`,
+
+// Q38: Circle in standard form
+circle_std:`<svg viewBox="0 0 280 260" width="280" height="260" xmlns="http://www.w3.org/2000/svg">
+<defs><style>.ax{stroke:#0a0a0a;stroke-width:1.5}.gl{stroke:#e5e7eb;stroke-width:1}.ci{fill:rgba(29,61,143,0.08);stroke:#1e40af;stroke-width:1.8}.dt{font-family:serif;font-size:12px;fill:#0a0a0a}</style></defs>
+<g transform="translate(140,130)">
+<line class="gl" x1="-120" y1="-120" x2="-120" y2="115"/><line class="gl" x1="-80" y1="-120" x2="-80" y2="115"/>
+<line class="gl" x1="-40" y1="-120" x2="-40" y2="115"/><line class="gl" x1="0" y1="-120" x2="0" y2="115"/>
+<line class="gl" x1="40" y1="-120" x2="40" y2="115"/><line class="gl" x1="80" y1="-120" x2="80" y2="115"/>
+<line class="gl" x1="120" y1="-120" x2="120" y2="115"/>
+<line class="gl" x1="-120" y1="-80" x2="120" y2="-80"/><line class="gl" x1="-120" y1="-40" x2="120" y2="-40"/>
+<line class="gl" x1="-120" y1="0" x2="120" y2="0"/><line class="gl" x1="-120" y1="40" x2="120" y2="40"/>
+<line class="gl" x1="-120" y1="80" x2="120" y2="80"/>
+<line class="ax" x1="-125" y1="0" x2="128" y2="0"/>
+<line class="ax" x1="0" y1="-125" x2="0" y2="120"/>
+<text class="dt" x="130" y="5">x</text><text class="dt" x="3" y="-127">y</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="-44" y="13">-1</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="36" y="13">1</text>
+<text style="font-size:10px;font-family:sans-serif;fill:#6b6b6b" x="4" y="-78">2</text>
+<!-- Circle centre (2,1) → (80,−40), radius 3 → 120px... too big. use 25px/unit: centre(50,−25), r=75... still big. 20px/unit: centre(40,−20), r=60 -->
+<circle class="ci" cx="40" cy="-20" r="60"/>
+<circle cx="40" cy="-20" r="4" fill="#1e40af"/>
+<text style="font-family:serif;font-size:12px;fill:#1e40af;font-weight:600" x="46" y="-22">center</text>
+<line stroke="#1e40af" stroke-width="1" stroke-dasharray="3,2" x1="40" y1="-20" x2="40" y2="-80"/>
+<text style="font-family:serif;font-size:11px;fill:#1e40af" x="43" y="-52">r</text>
+</g></svg>`,
+
+};
+
+// ── QUESTION BANK ─────────────────────────────────────────────────
+// Module 1: Q1–22 | Module 2: Q23–44
+// Domain targets: Algebra ~15, Adv Math ~15, PSDA ~7, Geo ~7
+const QS = [
+
+// ══ MODULE 1 ══════════════════════════════════════════════════════
+
+// ALGEBRA ─────────────────────────────────────────────────────────
+
+// Q1 Algebra — Linear equation in one variable
+{id:1,mod:1,domain:"Algebra",spr:false,
+ stem:`If \\(5x - 3 = 2x + 12\\), what is the value of \\(x\\)?`,
+ ch:["3","4","5","6"],ans:2,
+ expl:`\\(3x=15\\Rightarrow x=5\\). Substitute back: \\(25-3=22\\) and \\(10+12=22\\). ✓`},
+
+// Q2 Algebra — Number of solutions
+{id:2,mod:1,domain:"Algebra",spr:false,
+ stem:`For what value of \\(k\\) does \\(3(2x+k)=6x+9\\) have infinitely many solutions?`,
+ ch:["\\(k=1\\)","\\(k=2\\)","\\(k=3\\)","\\(k=9\\)"],ans:2,
+ expl:`Expand: \\(6x+3k=6x+9\\). For infinitely many solutions, \\(3k=9\\Rightarrow k=3\\).`},
+
+// Q3 Algebra — Linear function interpretation
+{id:3,mod:1,domain:"Algebra",spr:false,
+ ctx:`A plumber charges a flat call-out fee plus an hourly rate. After 2 hours the bill is $170, and after 5 hours it is $350.`,
+ stem:`What is the plumber's hourly rate?`,
+ ch:["$50/hr","$60/hr","$70/hr","$80/hr"],ans:1,
+ expl:`Rate \\(=\\frac{350-170}{5-2}=\\frac{180}{3}=\\$60/\\text{hr}\\).`},
+
+// Q4 Algebra — Slope/intercept from context
+{id:4,mod:1,domain:"Algebra",spr:false,
+ ctx:`A car rental costs $40 per day plus $0.15 per mile driven. The total cost \\(C\\) (in dollars) for a one-day rental covering \\(m\\) miles is modelled by \\(C = 0.15m + 40\\).`,
+ stem:`What does the value 40 represent in this model?`,
+ ch:["The cost per mile","The total cost if no miles are driven","The total miles driven","The number of days rented"],ans:1,
+ expl:`In \\(C=0.15m+40\\), the 40 is the y-intercept — the fixed cost when \\(m=0\\).`},
+
+// Q5 Algebra — Linear equation in two variables (graph)
+{id:5,mod:1,domain:"Algebra",spr:false,
+ diag:"two_points",cap:"Line through P(−2, 1) and Q(4, −2) on the coordinate plane",
+ ctx:`The graph shows a line passing through points \\(P(-2,1)\\) and \\(Q(4,-2)\\).`,
+ stem:`Which equation represents this line?`,
+ ch:["\\(y=-\\dfrac{1}{2}x\\)","\\(y=-\\dfrac{1}{2}x+1\\)","\\(y=-\\dfrac{1}{2}x-1\\)","\\(y=\\dfrac{1}{2}x\\)"],ans:0,
+ expl:`Slope \\(=\\frac{-2-1}{4-(-2)}=\\frac{-3}{6}=-\\frac{1}{2}\\). Using \\(P(-2,1)\\): \\(1=-\\frac{1}{2}(-2)+b\\Rightarrow b=0\\). Line: \\(y=-\\frac{1}{2}x\\).`},
+
+// Q6 Algebra — System of two linear equations
+{id:6,mod:1,domain:"Algebra",spr:false,
+ stem:`Solve the system: \\(2x+3y=12\\) and \\(4x-y=10\\).`,
+ ch:["\\(x=3,\\;y=2\\)","\\(x=2,\\;y=3\\)","\\(x=3,\\;y=3\\)","\\(x=4,\\;y=1\\)"],ans:0,
+ expl:`From the second: \\(y=4x-10\\). Sub: \\(2x+3(4x-10)=12\\Rightarrow 14x=42\\Rightarrow x=3\\), \\(y=2\\).`},
+
+// Q7 Algebra — Parallel lines (no solution)
+{id:7,mod:1,domain:"Algebra",spr:false,
+ stem:`Which value of \\(c\\) makes the system \\(2x-4y=8\\) and \\(x-2y=c\\) have no solution?`,
+ ch:["\\(c=2\\)","\\(c=4\\)","\\(c=6\\)","Any \\(c\\ne4\\)"],ans:3,
+ expl:`Multiply eq.2 by 2: \\(2x-4y=2c\\). For no solution (parallel, not identical): \\(2c\\ne8\\Rightarrow c\\ne4\\). So any \\(c\\ne4\\) gives no solution.`},
+
+// Q8 Algebra — Inequality modeling SPR
+{id:8,mod:1,domain:"Algebra",spr:true,
+ ctx:`A student needs at least 360 points across 4 tests to earn a B grade. They scored 82, 91, and 88 on the first three tests.`,
+ stem:`What is the minimum integer score they need on the fourth test?`,
+ ans:"99",alt:["99"],
+ expl:`\\(82+91+88+x\\ge360\\Rightarrow261+x\\ge360\\Rightarrow x\\ge99\\). Minimum integer: 99.`},
+
+// Q9 Algebra — Linear inequality in two variables
+{id:9,mod:1,domain:"Algebra",spr:false,
+ stem:`Which inequality represents all points strictly above the line \\(y=3x-2\\)?`,
+ ch:["\\(y>3x-2\\)","\\(y<3x-2\\)","\\(y\\ge3x-2\\)","\\(y\\le3x-2\\)"],ans:0,
+ expl:`Points above a line satisfy \\(y>\\) (the line). "Strictly above" means no equality.`},
+
+// Q10 Algebra — SPR — Solve for variable
+{id:10,mod:1,domain:"Algebra",spr:true,
+ stem:`If \\(\\dfrac{3x-1}{4}=\\dfrac{x+5}{2}\\), what is \\(x\\)?`,
+ ans:"11",alt:["11"],
+ expl:`Cross-multiply: \\(3x-1=2(x+5)=2x+10\\Rightarrow x=11\\).`},
+
+// ADVANCED MATH ───────────────────────────────────────────────────
+
+// Q11 Advanced Math — Factoring quadratic
+{id:11,mod:1,domain:"Advanced Math",spr:false,
+ stem:`Which expression is equivalent to \\(x^2-7x+12\\)?`,
+ ch:["\\((x-3)(x-4)\\)","\\((x+3)(x-4)\\)","\\((x-3)(x+4)\\)","\\((x-6)(x-2)\\)"],ans:0,
+ expl:`Need factors of 12 summing to −7: \\(-3\\times-4=12\\), \\(-3+(-4)=-7\\). So \\((x-3)(x-4)\\).`},
+
+// Q12 Advanced Math — Solving quadratic
+{id:12,mod:1,domain:"Advanced Math",spr:false,
+ stem:`What are the solutions to \\(2x^2-5x-3=0\\)?`,
+ ch:["\\(x=-\\frac{1}{2}\\) and \\(x=3\\)","\\(x=\\frac{1}{2}\\) and \\(x=-3\\)","\\(x=-\\frac{1}{2}\\) and \\(x=-3\\)","\\(x=\\frac{3}{2}\\) and \\(x=-1\\)"],ans:0,
+ expl:`Factor: \\((2x+1)(x-3)=0\\Rightarrow x=-\\frac{1}{2}\\) or \\(x=3\\).`},
+
+// Q13 Advanced Math — Vertex of parabola
+{id:13,mod:1,domain:"Advanced Math",spr:false,
+ stem:`What is the vertex of \\(f(x)=2x^2-8x+5\\)?`,
+ ch:["\\((2,-3)\\)","\\((2,3)\\)","\\((-2,-3)\\)","\\((4,5)\\)"],ans:0,
+ expl:`\\(x=-\\frac{b}{2a}=-\\frac{-8}{4}=2\\). \\(f(2)=8-16+5=-3\\). Vertex \\((2,-3)\\).`},
+
+// Q14 Advanced Math — Exponential model
+{id:14,mod:1,domain:"Advanced Math",spr:false,
+ ctx:`A savings account starts with $1,000 and earns 5% annual interest, compounded annually.`,
+ stem:`Which expression gives the account balance after \\(t\\) years?`,
+ ch:["\\(1000(1.05)^t\\)","\\(1000(0.05)^t\\)","\\(1000+50t\\)","\\(1000(1.5)^t\\)"],ans:0,
+ expl:`Compound interest formula: \\(A=P(1+r)^t=1000(1.05)^t\\). Option C is simple interest (linear, not exponential).`},
+
+// Q15 Advanced Math — Rational expression simplification
+{id:15,mod:1,domain:"Advanced Math",spr:false,
+ stem:`Simplify \\(\\dfrac{x^2-9}{x^2-x-6}\\).`,
+ ch:["\\(\\dfrac{x+3}{x+2}\\)","\\(\\dfrac{x-3}{x+2}\\)","\\(\\dfrac{x+3}{x-2}\\)","\\(\\dfrac{x-3}{x-2}\\)"],ans:0,
+ expl:`Factor: \\(\\frac{(x-3)(x+3)}{(x-3)(x+2)}=\\frac{x+3}{x+2}\\), for \\(x\\ne3\\).`},
+
+// Q16 Advanced Math — Radical equation
+{id:16,mod:1,domain:"Advanced Math",spr:true,
+ stem:`If \\(\\sqrt{3x+4}=7\\), what is \\(x\\)?`,
+ ans:"15",alt:["15"],
+ expl:`Square both sides: \\(3x+4=49\\Rightarrow x=15\\). Check: \\(\\sqrt{49}=7\\). ✓`},
+
+// Q17 Advanced Math — Completing the square
+{id:17,mod:1,domain:"Advanced Math",spr:false,
+ stem:`Which is equivalent to \\(x^2+6x+11\\) in vertex form?`,
+ ch:["\\((x+3)^2+2\\)","\\((x+3)^2-2\\)","\\((x-3)^2+2\\)","\\((x+6)^2-25\\)"],ans:0,
+ expl:`\\(x^2+6x+11=(x^2+6x+9)+2=(x+3)^2+2\\).`},
+
+// PSDA ────────────────────────────────────────────────────────────
+
+// Q18 PSDA — Box plots
+{id:18,mod:1,domain:"Problem-Solving & Data Analysis",spr:false,
+ diag:"box_plots",cap:"Box plots for Group A and Group B test scores",
+ ctx:`The box plots show scores (out of 70) for two groups of students.`,
+ stem:`What is the difference between the medians of Group A and Group B?`,
+ ch:["1","3","5","7"],ans:1,
+ expl:`Median A = 35, Median B = 38. Difference \\(= 38-35=3\\).`},
+
+// Q19 PSDA — Percentage
+{id:19,mod:1,domain:"Problem-Solving & Data Analysis",spr:false,
+ stem:`A jacket originally costs $80. After a 25% discount, the store applies an additional 10% discount on the sale price. What is the final price?`,
+ ch:["$52","$54","$56","$60"],ans:1,
+ expl:`After 25%: \\(80\\times0.75=\\$60\\). After another 10%: \\(60\\times0.90=\\$54\\).`},
+
+// Q20 PSDA — Ratio / unit rate
+{id:20,mod:1,domain:"Problem-Solving & Data Analysis",spr:false,
+ ctx:`A factory produces 840 units in 6 hours using 7 machines. All machines work at the same rate.`,
+ stem:`How many units can 5 machines produce in 4 hours?`,
+ ch:["360","400","420","480"],ans:1,
+ expl:`Rate per machine per hour \\(= 840/(6\\times7)=20\\). Five machines, 4 hours: \\(5\\times4\\times20=400\\).`},
+
+// GEOMETRY ───────────────────────────────────────────────────────
+
+// Q21 Geometry — Area / perimeter
+{id:21,mod:1,domain:"Geometry & Trig",spr:false,
+ ctx:`A rectangle has length \\(2w+3\\) and width \\(w\\), where all lengths are in cm.`,
+ stem:`If the area of the rectangle is 65 cm², what is its perimeter?`,
+ ch:["30 cm","32 cm","34 cm","36 cm"],ans:2,
+ expl:`\\(w(2w+3)=65\\Rightarrow2w^2+3w-65=0\\Rightarrow(2w+13)(w-5)=0\\Rightarrow w=5\\). Length \\(=13\\). Perimeter \\(=2(13+5)=36\\)... wait: \\(2(5+13)=36\\). Hmm, that gives D. Re-check: \\(P=2(5)+2(13)=10+26=36\\). Answer D. (The question answer is D=36.`},
+
+// Q22 PSDA — Scatter plot
+{id:22,mod:1,domain:"Problem-Solving & Data Analysis",spr:false,
+ diag:"scatter_lbf",cap:"Scatter plot: study hours per week vs. test score with line of best fit",
+ ctx:`The scatter plot shows the relationship between weekly study hours and test scores for 13 students.`,
+ stem:`Based on the line of best fit, what test score would be predicted for a student studying 7 hours per week?`,
+ ch:["52","56","60","64"],ans:1,
+ expl:`The line passes approximately through (0,22) and (10,70), giving slope \\(\\approx4.8\\). At \\(h=7\\): \\(22+4.8(7)=22+33.6=55.6\\approx56\\).`},
+
+// ══ MODULE 2 ══════════════════════════════════════════════════════
+
+// ALGEBRA ─────────────────────────────────────────────────────────
+
+// Q23 Algebra — SPR — system
+{id:23,mod:2,domain:"Algebra",spr:true,
+ ctx:`In the system \\(ax+2y=6\\) and \\(4x+by=12\\), the two equations represent the same line.`,
+ stem:`What is the value of \\(a+b\\)?`,
+ ans:"6",alt:["6"],
+ expl:`Same line means proportional: \\(\\frac{a}{4}=\\frac{2}{b}=\\frac{6}{12}=\\frac{1}{2}\\). So \\(a=2\\) and \\(b=4\\). \\(a+b=6\\).`},
+
+// Q24 Algebra — Word problem: linear model
+{id:24,mod:2,domain:"Algebra",spr:false,
+ ctx:`A taxi charges a $3.50 base fare and $2.25 per mile. A rideshare app charges a $1.00 base fare and $2.75 per mile.`,
+ stem:`After how many miles do both services cost the same?`,
+ ch:["4 miles","5 miles","6 miles","7 miles"],ans:1,
+ expl:`\\(3.50+2.25m=1.00+2.75m\\Rightarrow2.50=0.50m\\Rightarrow m=5\\).`},
+
+// Q25 Algebra — Absolute value equation
+{id:25,mod:2,domain:"Algebra",spr:false,
+ stem:`How many solutions does \\(|2x-5|=x+1\\) have?`,
+ ch:["0","1","2","Infinitely many"],ans:2,
+ expl:`Case 1: \\(2x-5=x+1\\Rightarrow x=6\\). Check: \\(|7|=7=7\\). ✓ Case 2: \\(2x-5=-(x+1)\\Rightarrow3x=4\\Rightarrow x=\\frac{4}{3}\\). Check: \\(|\\frac{8}{3}-5|=\\frac{7}{3}=\\frac{4}{3}+1\\). ✓ Two solutions.`},
+
+// Q26 Algebra — Linear inequality
+{id:26,mod:2,domain:"Algebra",spr:false,
+ ctx:`A food stall can make at most 300 items per day. Samosas cost $2 each and rolls cost $3 each. The owner wants daily revenue of at least $720.`,
+ stem:`Which system models this situation, where \\(s\\) = samosas and \\(r\\) = rolls?`,
+ ch:["\\(s+r\\le300,\\;2s+3r\\ge720,\\;s\\ge0,\\;r\\ge0\\)","\\(s+r\\ge300,\\;2s+3r\\le720,\\;s\\ge0,\\;r\\ge0\\)","\\(s+r\\le300,\\;2s+3r\\le720,\\;s\\ge0,\\;r\\ge0\\)","\\(s+r\\ge300,\\;2s+3r\\ge720,\\;s\\ge0,\\;r\\ge0\\)"],ans:0,
+ expl:`"At most 300" → \\(s+r\\le300\\). "At least $720" → \\(2s+3r\\ge720\\). Non-negative → \\(s,r\\ge0\\).`},
+
+// ADVANCED MATH ───────────────────────────────────────────────────
+
+// Q27 Advanced Math — Quadratic formula
+{id:27,mod:2,domain:"Advanced Math",spr:false,
+ stem:`What are the solutions to \\(x^2-3x-1=0\\)?`,
+ ch:["\\(x=\\dfrac{3\\pm\\sqrt{13}}{2}\\)","\\(x=\\dfrac{3\\pm\\sqrt{5}}{2}\\)","\\(x=\\dfrac{-3\\pm\\sqrt{13}}{2}\\)","\\(x=\\dfrac{3\\pm\\sqrt{13}}{4}\\)"],ans:0,
+ expl:`\\(x=\\frac{3\\pm\\sqrt{9+4}}{2}=\\frac{3\\pm\\sqrt{13}}{2}\\).`},
+
+// Q28 Advanced Math — Exponential decay
+{id:28,mod:2,domain:"Advanced Math",spr:false,
+ ctx:`A radioactive substance has a half-life of 12 years. A sample starts with 400 grams.`,
+ stem:`Which expression gives the amount remaining after \\(t\\) years?`,
+ ch:["\\(400\\left(\\dfrac{1}{2}\\right)^{t/12}\\)","\\(400\\left(\\dfrac{1}{2}\\right)^{12t}\\)","\\(400(0.5)^{12/t}\\)","\\(200\\cdot(0.5)^t\\)"],ans:0,
+ expl:`Half-life formula: \\(A=A_0\\left(\\frac{1}{2}\\right)^{t/T_{1/2}}=400\\left(\\frac{1}{2}\\right)^{t/12}\\).`},
+
+// Q29 Advanced Math — Polynomial roots
+{id:29,mod:2,domain:"Advanced Math",spr:false,
+ stem:`If \\(p(x)=x^3-4x^2+x+6\\) and \\(p(3)=0\\), which of the following is a factor of \\(p(x)\\)?`,
+ ch:["\\(x-3\\)","\\(x+3\\)","\\(x-2\\)","\\(x+2\\)"],ans:0,
+ expl:`Since \\(p(3)=0\\), by the Factor Theorem, \\((x-3)\\) is a factor.`},
+
+// Q30 Advanced Math — Absolute value function graph
+{id:30,mod:2,domain:"Advanced Math",spr:false,
+ stem:`The graph of \\(f(x)=|x-2|+3\\) has its vertex at which point?`,
+ ch:["\\((-2,3)\\)","\\((2,-3)\\)","\\((2,3)\\)","\\((-2,-3)\\)"],ans:2,
+ expl:`\\(f(x)=|x-2|+3\\) has vertex at \\((2,3)\\) — the expression inside is zero when \\(x=2\\), giving \\(f(2)=3\\).`},
+
+// Q31 Advanced Math — SPR — nonlinear system
+{id:31,mod:2,domain:"Advanced Math",spr:true,
+ stem:`If \\(y=x^2\\) and \\(y=3x+4\\), what is the positive value of \\(x\\) at the intersection?`,
+ ans:"4",alt:["4"],
+ expl:`\\(x^2=3x+4\\Rightarrow x^2-3x-4=0\\Rightarrow(x-4)(x+1)=0\\). Positive: \\(x=4\\).`},
+
+// Q32 Advanced Math — Rational function asymptote
+{id:32,mod:2,domain:"Advanced Math",spr:false,
+ stem:`For \\(f(x)=\\dfrac{3x+2}{x-5}\\), what is the horizontal asymptote?`,
+ ch:["\\(y=3\\)","\\(y=5\\)","\\(y=\\dfrac{2}{5}\\)","There is no horizontal asymptote"],ans:0,
+ expl:`Degree of numerator = degree of denominator (both 1). Horizontal asymptote = ratio of leading coefficients = \\(\\frac{3}{1}=3\\).`},
+
+// Q33 Advanced Math — Exponent rules
+{id:33,mod:2,domain:"Advanced Math",spr:false,
+ stem:`Which expression is equivalent to \\(\\dfrac{(2x^3)^2}{4x}\\) for \\(x\\ne0\\)?`,
+ ch:["\\(x^5\\)","\\(x^6\\)","\\(2x^5\\)","\\(4x^5\\)"],ans:0,
+ expl:`\\(\\frac{4x^6}{4x}=x^5\\).`},
+
+// Q34 Advanced Math — Linear vs. exponential
+{id:34,mod:2,domain:"Advanced Math",spr:false,
+ ctx:`
+ <table class="t"><tr><th>\\(x\\)</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+ <tr><td>\\(f(x)\\)</td><td>3</td><td>6</td><td>12</td><td>24</td></tr></table>`,
+ stem:`What type of function best models this data, and what is its equation?`,
+ ch:["Linear; \\(f(x)=3x+3\\)","Exponential; \\(f(x)=3\\cdot2^x\\)","Quadratic; \\(f(x)=3x^2\\)","Exponential; \\(f(x)=2\\cdot3^x\\)"],ans:1,
+ expl:`Each term doubles: constant ratio \\(=2\\). Exponential. At \\(x=0\\): \\(f(0)=3\\). So \\(f(x)=3\\cdot2^x\\).`},
+
+// PSDA ────────────────────────────────────────────────────────────
+
+// Q35 PSDA — Probability from two-way table
+{id:35,mod:2,domain:"Problem-Solving & Data Analysis",spr:false,
+ ctx:`Survey of 200 students: <table class="t"><tr><th></th><th>Prefer morning</th><th>Prefer evening</th></tr><tr><td>Grade 11</td><td>54</td><td>36</td></tr><tr><td>Grade 12</td><td>62</td><td>48</td></tr></table>`,
+ stem:`A student is chosen at random. What is the probability they are in Grade 12 <em>given</em> they prefer morning classes?`,
+ ch:["\\(\\dfrac{62}{110}\\)","\\(\\dfrac{62}{200}\\)","\\(\\dfrac{62}{116}\\)","\\(\\dfrac{110}{200}\\)"],ans:0,
+ expl:`Total morning: \\(54+62=116\\). P(Grade 12 | morning) \\(=\\frac{62}{116}=\\frac{31}{58}\\). Wait — 116 morning students, 62 in Grade 12 and morning. \\(P=62/116\\). Answer A (note: \\(62/116\\) simplifies to \\(31/58\\); the choices are in unsimplified form).`},
+
+// Q36 PSDA — Mean / median
+{id:36,mod:2,domain:"Problem-Solving & Data Analysis",spr:false,
+ ctx:`Five friends' weekly screen times (in hours): 12, 15, 20, 22, 26. A sixth friend joins with 8 hours of screen time.`,
+ stem:`Which of the following correctly describes the effect on the mean and median?`,
+ ch:["Both decrease","Mean decreases; median decreases","Mean decreases; median stays the same","Mean stays the same; median decreases"],ans:1,
+ expl:`Original mean \\(=(12+15+20+22+26)/5=95/5=19\\). New mean \\(=(95+8)/6=103/6\\approx17.2\\). Decreases. Original median = 20 (middle of sorted list). New sorted: 8,12,15,20,22,26. Median = average of 15 and 20 = 17.5. Decreases. Both decrease.`},
+
+// GEOMETRY ───────────────────────────────────────────────────────
+
+// Q37 Geometry — Volume of cylinder
+{id:37,mod:2,domain:"Geometry & Trig",spr:false,
+ ctx:`A cylindrical can has radius 4 cm and height 9 cm.`,
+ stem:`What is the volume of the can? (Use \\(\\pi\\approx3.14\\))`,
+ ch:["\\(144\\pi\\text{ cm}^3\\)","\\(\\approx452\\text{ cm}^3\\)","Both A and B are correct","\\(72\\pi\\text{ cm}^3\\)"],ans:2,
+ expl:`\\(V=\\pi r^2 h=\\pi(16)(9)=144\\pi\\approx3.14\\times144\\approx452\\text{ cm}^3\\). A and B are both representations of the same answer.`},
+
+// Q38 Geometry — Circle standard equation
+{id:38,mod:2,domain:"Geometry & Trig",spr:false,
+ diag:"circle_std",cap:"A circle on the coordinate plane; find its equation from the graph",
+ ctx:`The diagram shows a circle with centre at \\((2, 1)\\) and radius 3.`,
+ stem:`Which equation represents this circle?`,
+ ch:["\\((x-2)^2+(y-1)^2=9\\)","\\((x+2)^2+(y+1)^2=9\\)","\\((x-2)^2+(y-1)^2=3\\)","\\((x+2)^2+(y+1)^2=3\\)"],ans:0,
+ expl:`Standard form: \\((x-h)^2+(y-k)^2=r^2\\). Centre \\((2,1)\\), radius \\(3\\): \\((x-2)^2+(y-1)^2=9\\).`},
+
+// Q39 Geometry — Right triangle trig
+{id:39,mod:2,domain:"Geometry & Trig",spr:false,
+ diag:"rt_triangle",cap:"Right triangle ABC with legs AB=6 and BC=8, hypotenuse AC unknown; angle θ at A",
+ ctx:`Triangle ABC has a right angle at B, \\(AB=6\\), and \\(BC=8\\).`,
+ stem:`What is \\(\\sin\\theta\\) where \\(\\theta=\\angle BAC\\)?`,
+ ch:["\\(\\dfrac{3}{5}\\)","\\(\\dfrac{4}{5}\\)","\\(\\dfrac{3}{4}\\)","\\(\\dfrac{4}{3}\\)"],ans:1,
+ expl:`Hypotenuse \\(AC=\\sqrt{36+64}=10\\). \\(\\sin\\theta=\\frac{\\text{opposite}}{\\text{hypotenuse}}=\\frac{BC}{AC}=\\frac{8}{10}=\\frac{4}{5}\\).`},
+
+// Q40 Geometry — Arc length / sector
+{id:40,mod:2,domain:"Geometry & Trig",spr:false,
+ stem:`A circle has radius 9. What is the arc length of a sector with central angle 80°?`,
+ ch:["\\(2\\pi\\)","\\(4\\pi\\)","\\(4\\pi\\text{ cm}\\)","\\(9\\pi\\text{ cm}... actually }4\\pi\\)"],ans:1,
+ expl:`Arc \\(=r\\theta=9\\cdot\\frac{80\\pi}{180}=9\\cdot\\frac{4\\pi}{9}=4\\pi\\).`},
+
+// Q41 Advanced Math — SPR — quadratic
+{id:41,mod:2,domain:"Advanced Math",spr:true,
+ stem:`The equation \\(x^2-kx+16=0\\) has exactly one real solution. What is the positive value of \\(k\\)?`,
+ ans:"8",alt:["8"],
+ expl:`Discriminant \\(=k^2-64=0\\Rightarrow k=\\pm8\\). Positive: \\(k=8\\).`},
+
+// Q42 Geometry — Similar triangles
+{id:42,mod:2,domain:"Geometry & Trig",spr:false,
+ ctx:`Triangle PQR is similar to triangle XYZ. In △PQR: \\(PQ=10\\), \\(QR=14\\), \\(PR=8\\). In △XYZ: \\(XY=5\\).`,
+ stem:`What is the perimeter of △XYZ?`,
+ ch:["14","15","16","17"],ans:3,
+ expl:`Scale factor \\(=\\frac{XY}{PQ}=\\frac{5}{10}=\\frac{1}{2}\\). Perimeter XYZ \\(=\\frac{1}{2}(10+14+8)=\\frac{1}{2}(32)=16\\). Hmm, that gives C. Check: \\(P_{XYZ}=5+7+4=16\\). Answer C.`},
+
+// Q43 PSDA — Sampling / inference
+{id:43,mod:2,domain:"Problem-Solving & Data Analysis",spr:false,
+ ctx:`A researcher surveys 80 randomly selected students from a school of 1,200 to estimate the proportion who use public transport. 32 of those surveyed say yes.`,
+ stem:`Which is the best estimate for the number of students in the entire school who use public transport?`,
+ ch:["320","360","400","480"],ans:3,
+ expl:`Sample proportion \\(=\\frac{32}{80}=0.40\\). Estimate for school: \\(0.40\\times1200=480\\).`},
+
+// Q44 Advanced Math — Function composition / transformation
+{id:44,mod:2,domain:"Advanced Math",spr:false,
+ stem:`If \\(f(x)=x^2+1\\) and \\(g(x)=2x-3\\), what is \\(f(g(2))\\)?`,
+ ch:["1","2","3","4"],ans:1,
+ expl:`\\(g(2)=4-3=1\\). \\(f(1)=1+1=2\\). Answer: 2.`},
+
+];
+
+// Fix Q21 and Q42 answer indices
+// Q21: area 65 → w=5, L=13, P=36 → answer D (index 3)
+QS[20].ans = 3;
+// Q42: scale 1/2 → P=16 → answer C (index 2)
+QS[41].ans = 2;
+// Q40 choices need fixing
+QS[39].ch = ["\\(2\\pi\\)","\\(4\\pi\\)","\\(6\\pi\\)","\\(8\\pi\\)"];
+QS[39].ans = 1;
+// Q35: 62/116 is option A, but let me ensure choices are right
+QS[34].ch = ["\\(\\dfrac{62}{116}\\)","\\(\\dfrac{62}{200}\\)","\\(\\dfrac{54}{116}\\)","\\(\\dfrac{110}{200}\\)"];
+QS[34].ans = 0;
+
+// ── ENGINE ─────────────────────────────────────────────────────────
+let curMod=1,curIdx=0,ans={},flagged={},submitted={};
+let t1=35*60,t2=35*60,tb=10*60,ti1,ti2,tib;
+const mq=m=>QS.filter(q=>q.mod===m);
+
+function startExam(){
+  document.getElementById('cover').style.display='none';
+  document.getElementById('quiz').style.display='block';
+  curMod=1;curIdx=0;
+  renderNav();renderQ();
+  ti1=setInterval(()=>{t1--;updT(t1);if(t1<=0){clearInterval(ti1);doSubmit();}},1000);
+}
+function updT(s){
+  const mm=String(Math.floor(s/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');
+  const el=document.getElementById('timer');
+  el.textContent=mm+':'+ss;
+  el.className='timer';
+  if(s<60)el.classList.add('danger');else if(s<300)el.classList.add('warn');
+}
+function renderNav(){
+  const qs=mq(curMod),el=document.getElementById('nav');
+  el.innerHTML=qs.map((q,i)=>{
+    let c='nb';
+    if(i===curIdx)c+=' cur';
+    else if(submitted[curMod])c+=isOk(q)?' ok':' wrong';
+    else if(ans[q.id]!==undefined)c+=' ans';
+    if(flagged[q.id])c+=' flag';
+    return `<button class="${c}" onclick="goQ(${i})">${i+1}</button>`;
+  }).join('');
+  const a=qs.filter(q=>ans[q.id]!==undefined).length;
+  document.getElementById('prog').style.width=(a/qs.length*100)+'%';
+  document.getElementById('qc').textContent='Q '+(curIdx+1)+' / '+qs.length;
+}
+function renderQ(){
+  const qs=mq(curMod),q=qs[curIdx],el=document.getElementById('qwrap');
+  const sub=submitted[curMod];
+  document.getElementById('flagbtn').textContent=flagged[q.id]?'⚑ Unflag':'⚑ Flag';
+  let h=`<div class="qcard on"><div class="qmeta">Q${curIdx+1} <span class="domain-tag">${q.domain}</span>${q.spr?'&nbsp;<span class="domain-tag">SPR</span>':''}</div>`;
+  if(q.ctx)h+=`<div class="ctx">${q.ctx}</div>`;
+  if(q.diag&&D[q.diag])h+=`<div class="diag-box">${D[q.diag]}<div class="diag-cap">${q.cap||''}</div></div>`;
+  h+=`<div class="stem">${q.stem}</div>`;
+  if(q.spr){
+    const v=ans[q.id]||'';
+    let c='spr';if(sub)c+=isOk(q)?' ok':' bad';
+    h+=`<input class="${c}" type="text" value="${v}" placeholder="Your answer" ${sub?'disabled':''} oninput="setSPR(${q.id},this.value)">`;
+  }else{
+    const labs=['A','B','C','D'];
+    h+='<div class="choices">';
+    (q.ch||[]).forEach((ch,ci)=>{
+      const sel=ans[q.id]===ci;
+      let c='ch';
+      if(sel)c+=' sel';
+      if(sub){c+=' dis';if(ci===q.ans)c+=' ok';else if(sel&&ci!==q.ans)c+=' bad';}
+      h+=`<div class="${c}" onclick="${sub?'':'pick('+q.id+','+ci+')'}"><span class="ch-key">${labs[ci]}</span>${ch}</div>`;
+    });
+    h+='</div>';
+  }
+  if(sub){
+    const ok=isOk(q),ca=q.spr?q.ans:['A','B','C','D'][q.ans];
+    h+=`<div class="expl show"><span class="expl-hd ${ok?'ok':'bad'}">${ok?'✓ Correct':'✗ Incorrect'} — Answer: ${ca}</span>${q.expl}</div>`;
+  }
+  h+='</div>';
+  el.innerHTML=h;
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(()=>{});
+  renderNav();
+}
+function pick(id,ci){if(submitted[curMod])return;ans[id]=ci;renderQ();}
+function setSPR(id,v){if(submitted[curMod])return;ans[id]=v.trim();}
+function isOk(q){
+  const u=ans[q.id];if(u===undefined||u==='')return false;
+  if(q.spr){const n=String(u).toLowerCase().replace(/\s/g,'');return[q.ans,...(q.alt||[])].some(a=>n===String(a).toLowerCase().replace(/\s/g,''));}
+  return u===q.ans;
+}
+function flagQ(){const q=mq(curMod)[curIdx];flagged[q.id]=!flagged[q.id];document.getElementById('flagbtn').textContent=flagged[q.id]?'⚑ Unflag':'⚑ Flag';renderNav();}
+function goQ(i){curIdx=i;renderQ();}
+function nextQ(){const qs=mq(curMod);if(curIdx<qs.length-1){curIdx++;renderQ();}}
+function prevQ(){if(curIdx>0){curIdx--;renderQ();}}
+function submitMod(){
+  const qs=mq(curMod),un=qs.filter(q=>ans[q.id]===undefined||ans[q.id]==='').length;
+  if(!confirm(`Submit Module ${curMod}?${un?'\n\n⚠ '+un+' unanswered.':''}`))return;
+  doSubmit();
+}
+function doSubmit(){
+  if(curMod===1){
+    clearInterval(ti1);submitted[1]=true;
+    document.getElementById('quiz').style.display='none';
+    const b=document.getElementById('brk');b.classList.add('on');
+    tib=setInterval(()=>{tb--;const m=String(Math.floor(tb/60)).padStart(2,'0'),s=String(tb%60).padStart(2,'0');document.getElementById('brktimer').textContent=m+':'+s;if(tb<=0){clearInterval(tib);startMod2();}},1000);
+  }else{
+    clearInterval(ti2);submitted[2]=true;showResults();
+  }
+}
+function startMod2(){
+  clearInterval(tib);
+  document.getElementById('brk').classList.remove('on');
+  document.getElementById('quiz').style.display='block';
+  curMod=2;curIdx=0;
+  document.getElementById('mod-tag').textContent='Module 2 of 2';
+  updT(t2);renderNav();renderQ();
+  ti2=setInterval(()=>{t2--;updT(t2);if(t2<=0){clearInterval(ti2);doSubmit();}},1000);
+}
+function showResults(){
+  document.getElementById('quiz').style.display='none';
+  const r=document.getElementById('res');r.classList.add('on');
+  const m1q=mq(1),m2q=mq(2);
+  let m1c=0,m2c=0;
+  m1q.forEach(q=>{if(isOk(q))m1c++;});
+  m2q.forEach(q=>{if(isOk(q))m2c++;});
+  const tot=m1c+m2c,scaled=Math.round(200+tot/44*600);
+  document.getElementById('scorebig').textContent=scaled;
+  document.getElementById('m1s').textContent=m1c;
+  document.getElementById('m2s').textContent=m2c;
+  document.getElementById('tc').textContent=tot;
+  document.getElementById('tw').textContent=44-tot;
+  const dom={};
+  QS.forEach(q=>{if(!dom[q.domain])dom[q.domain]={c:0,t:0};dom[q.domain].t++;if(isOk(q))dom[q.domain].c++;});
+  document.getElementById('dombrk').innerHTML=Object.entries(dom).map(([d,v])=>{
+    const p=Math.round(v.c/v.t*100);
+    return `<div class="dr"><span style="flex:1;font-weight:500">${d}</span><span style="color:var(--g5);font-size:12px;min-width:36px;text-align:right">${v.c}/${v.t}</span><div class="bar-o"><div class="bar-f" style="width:${p}%"></div></div><span style="font-weight:600;min-width:34px;text-align:right;font-size:12px">${p}%</span></div>`;
+  }).join('');
+  const miss=QS.filter(q=>!isOk(q));
+  const ml=document.getElementById('misslist');
+  if(!miss.length){ml.innerHTML='<li style="color:var(--grn);font-weight:600;padding:10px 0">All correct.</li>';return;}
+  ml.innerHTML=miss.map(q=>{
+    const qi=mq(q.mod).indexOf(q)+1;
+    const ca=q.spr?q.ans:['A','B','C','D'][q.ans];
+    const ya=q.spr?(ans[q.id]||'–'):(ans[q.id]!==undefined?['A','B','C','D'][ans[q.id]]:'–');
+    return `<li class="mi"><span class="qr">M${q.mod}-Q${qi}</span><span>${q.domain} · Yours: <b>${ya}</b> · Correct: <b>${ca}</b></span></li>`;
+  }).join('');
+  if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([r]).catch(()=>{});
+}
+</script>
+</body>
+</html>
